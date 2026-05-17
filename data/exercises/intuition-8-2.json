@@ -1,0 +1,82 @@
+{
+  "id": "intuition-8-2",
+  "title": "Упр. 8.2",
+  "topic": "Интуиционистская логика",
+  "stage": "4. Интуиционистская логика",
+  "difficulty": "Сложная",
+  "level": 11,
+  "source": "Упр. 8.2, без TND",
+  "target": "~p v ~q |- ~(p ^ q)",
+  "description": "Доказать отрицание конъюнкции из дизъюнкции отрицаний.",
+  "allowedRules": [
+    "ax",
+    "impI",
+    "impE",
+    "andI",
+    "andE1",
+    "andE2",
+    "orI1",
+    "orI2",
+    "orE",
+    "notI",
+    "notE",
+    "botE"
+  ],
+  "starter": [
+    {
+      "sequent": "~p v ~q, p ^ q |- ~p v ~q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "~p v ~q, p ^ q, ~p |- p ^ q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "~p v ~q, p ^ q, ~p |- p",
+      "rule": "andE1",
+      "refs": "2"
+    },
+    {
+      "sequent": "~p v ~q, p ^ q, ~p |- ~p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "~p v ~q, p ^ q, ~p |- bot",
+      "rule": "notE",
+      "refs": "3, 4"
+    },
+    {
+      "sequent": "~p v ~q, p ^ q, ~q |- p ^ q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "~p v ~q, p ^ q, ~q |- q",
+      "rule": "andE2",
+      "refs": "6"
+    },
+    {
+      "sequent": "~p v ~q, p ^ q, ~q |- ~q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "~p v ~q, p ^ q, ~q |- bot",
+      "rule": "notE",
+      "refs": "7, 8"
+    },
+    {
+      "sequent": "~p v ~q, p ^ q |- bot",
+      "rule": "orE",
+      "refs": "1, 5, 9"
+    },
+    {
+      "sequent": "~p v ~q |- ~(p ^ q)",
+      "rule": "notI",
+      "refs": "10"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "lmin-6-2",
+  "title": "Упр. 6.2",
+  "topic": "Lmin",
+  "stage": "2. Минимальная логика",
+  "difficulty": "Простая",
+  "level": 2,
+  "source": "Упражнения по теории доказательств, упр. 6.2",
+  "target": "|- (p -> p) -> (p -> p)",
+  "description": "То же рассуждение, но теперь нужно снять внешнюю гипотезу-импликацию.",
+  "allowedRules": [
+    "ax",
+    "impI"
+  ],
+  "starter": [
+    {
+      "sequent": "p -> p, p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p -> p |- p -> p",
+      "rule": "impI",
+      "refs": "1"
+    },
+    {
+      "sequent": "|- (p -> p) -> (p -> p)",
+      "rule": "impI",
+      "refs": "2"
+    }
+  ]
+}

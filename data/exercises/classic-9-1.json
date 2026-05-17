@@ -1,0 +1,69 @@
+{
+  "id": "classic-9-1",
+  "title": "Упр. 9.1",
+  "topic": "Классическая логика",
+  "stage": "5. Классическая логика",
+  "difficulty": "Очень сложная",
+  "level": 13,
+  "source": "Упр. 9.1, с TND",
+  "target": "p -> q |- ~p v q",
+  "description": "Классический вывод через разбор случаев по p ∨ ¬p.",
+  "allowedRules": [
+    "ax",
+    "impI",
+    "impE",
+    "andI",
+    "andE1",
+    "andE2",
+    "orI1",
+    "orI2",
+    "orE",
+    "notI",
+    "notE",
+    "botE",
+    "notNotE",
+    "tnd"
+  ],
+  "starter": [
+    {
+      "sequent": "p -> q |- p v ~p",
+      "rule": "tnd",
+      "refs": ""
+    },
+    {
+      "sequent": "p -> q, p |- p -> q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p -> q, p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p -> q, p |- q",
+      "rule": "impE",
+      "refs": "2, 3"
+    },
+    {
+      "sequent": "p -> q, p |- ~p v q",
+      "rule": "orI2",
+      "refs": "4"
+    },
+    {
+      "sequent": "p -> q, ~p |- ~p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p -> q, ~p |- ~p v q",
+      "rule": "orI1",
+      "refs": "6"
+    },
+    {
+      "sequent": "p -> q |- ~p v q",
+      "rule": "orE",
+      "refs": "1, 5, 7"
+    }
+  ]
+}

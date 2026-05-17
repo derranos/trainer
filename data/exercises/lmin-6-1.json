@@ -1,0 +1,27 @@
+{
+  "id": "lmin-6-1",
+  "title": "Упр. 6.1",
+  "topic": "Lmin",
+  "stage": "2. Минимальная логика",
+  "difficulty": "Простая",
+  "level": 1,
+  "source": "Упражнения по теории доказательств, упр. 6.1",
+  "target": "|- p -> p",
+  "description": "Базовое введение импликации: доказать тождественную импликацию.",
+  "allowedRules": [
+    "ax",
+    "impI"
+  ],
+  "starter": [
+    {
+      "sequent": "p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "|- p -> p",
+      "rule": "impI",
+      "refs": "1"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "schema-1",
+  "title": "Схема 1",
+  "topic": "Схемы доказательств",
+  "stage": "7. Схемы доказательств",
+  "difficulty": "Сложная",
+  "level": 18,
+  "source": "Дополнить схему доказательства: композиция через конъюнкцию",
+  "target": "|- ((p -> q) ^ (q -> r)) -> p -> r",
+  "description": "Похожая на задания с прямоугольниками схема: извлечь две импликации из конъюнкции и построить цепочку p → q → r.",
+  "allowedRules": [
+    "ax",
+    "impI",
+    "impE",
+    "andE1",
+    "andE2"
+  ],
+  "starter": [
+    {
+      "sequent": "(p -> q) ^ (q -> r), p |- (p -> q) ^ (q -> r)",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "(p -> q) ^ (q -> r), p |- p -> q",
+      "rule": "andE1",
+      "refs": "1"
+    },
+    {
+      "sequent": "(p -> q) ^ (q -> r), p |- q -> r",
+      "rule": "andE2",
+      "refs": "1"
+    },
+    {
+      "sequent": "(p -> q) ^ (q -> r), p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "(p -> q) ^ (q -> r), p |- q",
+      "rule": "impE",
+      "refs": "2, 4"
+    },
+    {
+      "sequent": "(p -> q) ^ (q -> r), p |- r",
+      "rule": "impE",
+      "refs": "3, 5"
+    },
+    {
+      "sequent": "(p -> q) ^ (q -> r) |- p -> r",
+      "rule": "impI",
+      "refs": "6"
+    },
+    {
+      "sequent": "|- ((p -> q) ^ (q -> r)) -> p -> r",
+      "rule": "impI",
+      "refs": "7"
+    }
+  ]
+}

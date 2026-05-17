@@ -1,0 +1,48 @@
+{
+  "id": "lmin-6-6",
+  "title": "Упр. 6.6",
+  "topic": "Lmin",
+  "stage": "2. Минимальная логика",
+  "difficulty": "Средняя",
+  "level": 5,
+  "source": "Упражнения по теории доказательств, упр. 6.6",
+  "target": "p -> p -> q |- p -> q",
+  "description": "Одна и та же гипотеза p используется дважды: это хороший переход к сокращению.",
+  "allowedRules": [
+    "ax",
+    "impI",
+    "impE"
+  ],
+  "starter": [
+    {
+      "sequent": "p -> p -> q, p |- p -> p -> q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p -> p -> q, p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p -> p -> q, p |- p -> q",
+      "rule": "impE",
+      "refs": "1, 2"
+    },
+    {
+      "sequent": "p -> p -> q, p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p -> p -> q, p |- q",
+      "rule": "impE",
+      "refs": "3, 4"
+    },
+    {
+      "sequent": "p -> p -> q |- p -> q",
+      "rule": "impI",
+      "refs": "5"
+    }
+  ]
+}

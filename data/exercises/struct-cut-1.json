@@ -1,0 +1,53 @@
+{
+  "id": "struct-cut-1",
+  "title": "Упр. 7.1",
+  "topic": "Структурные правила",
+  "stage": "3. Структурные правила",
+  "difficulty": "Сложная",
+  "level": 9,
+  "source": "Дополнительные вопросы по Lmin: cut",
+  "target": "p, p -> q, q -> r |- r",
+  "description": "Тренировочный вывод с правилом сечения: получить q, затем использовать ветвь Γ, q ⊢ r.",
+  "allowedRules": [
+    "ax",
+    "impE",
+    "cut"
+  ],
+  "starter": [
+    {
+      "sequent": "p, p -> q, q -> r |- p -> q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p, p -> q, q -> r |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p, p -> q, q -> r |- q",
+      "rule": "impE",
+      "refs": "1, 2"
+    },
+    {
+      "sequent": "p, p -> q, q -> r, q |- q -> r",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p, p -> q, q -> r, q |- q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p, p -> q, q -> r, q |- r",
+      "rule": "impE",
+      "refs": "4, 5"
+    },
+    {
+      "sequent": "p, p -> q, q -> r |- r",
+      "rule": "cut",
+      "refs": "3, 6"
+    }
+  ]
+}

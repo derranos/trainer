@@ -1,0 +1,33 @@
+{
+  "id": "struct-weak-1",
+  "title": "Упр. 7.3",
+  "topic": "Структурные правила",
+  "stage": "3. Структурные правила",
+  "difficulty": "Средняя",
+  "level": 8,
+  "source": "Дополнительные вопросы по Lmin: weakening",
+  "target": "p |- q -> p",
+  "description": "Явно использовать утончение: добавить лишнюю гипотезу q, а затем снять ее введением импликации.",
+  "allowedRules": [
+    "ax",
+    "weak",
+    "impI"
+  ],
+  "starter": [
+    {
+      "sequent": "p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p, q |- p",
+      "rule": "weak",
+      "refs": "1"
+    },
+    {
+      "sequent": "p |- q -> p",
+      "rule": "impI",
+      "refs": "2"
+    }
+  ]
+}

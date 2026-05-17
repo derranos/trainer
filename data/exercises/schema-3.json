@@ -1,0 +1,134 @@
+{
+  "id": "schema-3",
+  "title": "Схема 3",
+  "topic": "Схемы доказательств",
+  "stage": "7. Схемы доказательств",
+  "difficulty": "Очень сложная",
+  "level": 20,
+  "source": "Дополнить схему доказательства: аналог картинки с A = (p→q)∧(r∨¬q)∧¬(p∧r)",
+  "target": "|- (((p -> q) ^ (r v ~q)) ^ ~(p ^ r)) -> ~p",
+  "description": "Близкая к изображению задача: предположить A и p, разобрать r ∨ ¬q, получить противоречие в обеих ветвях и снять p.",
+  "allowedRules": [
+    "ax",
+    "impI",
+    "impE",
+    "andI",
+    "andE1",
+    "andE2",
+    "orE",
+    "notI",
+    "notE"
+  ],
+  "starter": [
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- ((p -> q) ^ (r v ~q)) ^ ~(p ^ r)",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- (p -> q) ^ (r v ~q)",
+      "rule": "andE1",
+      "refs": "1"
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- p -> q",
+      "rule": "andE1",
+      "refs": "2"
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- q",
+      "rule": "impE",
+      "refs": "3, 4"
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- r v ~q",
+      "rule": "andE2",
+      "refs": "2"
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, r |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, r |- r",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, r |- p ^ r",
+      "rule": "andI",
+      "refs": "7, 8"
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, r |- ((p -> q) ^ (r v ~q)) ^ ~(p ^ r)",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, r |- ~(p ^ r)",
+      "rule": "andE2",
+      "refs": "10"
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, r |- bot",
+      "rule": "notE",
+      "refs": "9, 11"
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- ((p -> q) ^ (r v ~q)) ^ ~(p ^ r)",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- (p -> q) ^ (r v ~q)",
+      "rule": "andE1",
+      "refs": "13"
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- p -> q",
+      "rule": "andE1",
+      "refs": "14"
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- q",
+      "rule": "impE",
+      "refs": "15, 16"
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- ~q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- bot",
+      "rule": "notE",
+      "refs": "17, 18"
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- bot",
+      "rule": "orE",
+      "refs": "6, 12, 19"
+    },
+    {
+      "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r) |- ~p",
+      "rule": "notI",
+      "refs": "20"
+    },
+    {
+      "sequent": "|- (((p -> q) ^ (r v ~q)) ^ ~(p ^ r)) -> ~p",
+      "rule": "impI",
+      "refs": "21"
+    }
+  ]
+}

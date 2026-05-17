@@ -1,0 +1,72 @@
+{
+  "id": "schema-2",
+  "title": "Схема 2",
+  "topic": "Схемы доказательств",
+  "stage": "7. Схемы доказательств",
+  "difficulty": "Очень сложная",
+  "level": 19,
+  "source": "Дополнить схему доказательства: дизъюнкция и отрицание",
+  "target": "|- ((p v q) ^ ~p) -> q",
+  "description": "Заполнить ход рассуждения: из p ∨ q и ¬p получить q через разбор случаев и вывод из противоречия.",
+  "allowedRules": [
+    "ax",
+    "impI",
+    "andE1",
+    "andE2",
+    "orE",
+    "notE",
+    "botE"
+  ],
+  "starter": [
+    {
+      "sequent": "(p v q) ^ ~p |- (p v q) ^ ~p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "(p v q) ^ ~p |- p v q",
+      "rule": "andE1",
+      "refs": "1"
+    },
+    {
+      "sequent": "(p v q) ^ ~p, p |- (p v q) ^ ~p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "(p v q) ^ ~p, p |- ~p",
+      "rule": "andE2",
+      "refs": "3"
+    },
+    {
+      "sequent": "(p v q) ^ ~p, p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "(p v q) ^ ~p, p |- bot",
+      "rule": "notE",
+      "refs": "4, 5"
+    },
+    {
+      "sequent": "(p v q) ^ ~p, p |- q",
+      "rule": "botE",
+      "refs": "6"
+    },
+    {
+      "sequent": "(p v q) ^ ~p, q |- q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "(p v q) ^ ~p |- q",
+      "rule": "orE",
+      "refs": "2, 7, 8"
+    },
+    {
+      "sequent": "|- ((p v q) ^ ~p) -> q",
+      "rule": "impI",
+      "refs": "9"
+    }
+  ]
+}

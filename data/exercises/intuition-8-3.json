@@ -1,0 +1,67 @@
+{
+  "id": "intuition-8-3",
+  "title": "Упр. 8.3",
+  "topic": "Интуиционистская логика",
+  "stage": "4. Интуиционистская логика",
+  "difficulty": "Очень сложная",
+  "level": 12,
+  "source": "Упр. 8.3, без TND",
+  "target": "~p v q |- p -> q",
+  "description": "В левой ветви получить q из противоречия, в правой взять q как гипотезу.",
+  "allowedRules": [
+    "ax",
+    "impI",
+    "impE",
+    "andI",
+    "andE1",
+    "andE2",
+    "orI1",
+    "orI2",
+    "orE",
+    "notI",
+    "notE",
+    "botE"
+  ],
+  "starter": [
+    {
+      "sequent": "~p v q, p |- ~p v q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "~p v q, p, ~p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "~p v q, p, ~p |- ~p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "~p v q, p, ~p |- bot",
+      "rule": "notE",
+      "refs": "2, 3"
+    },
+    {
+      "sequent": "~p v q, p, ~p |- q",
+      "rule": "botE",
+      "refs": "4"
+    },
+    {
+      "sequent": "~p v q, p, q |- q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "~p v q, p |- q",
+      "rule": "orE",
+      "refs": "1, 5, 6"
+    },
+    {
+      "sequent": "~p v q |- p -> q",
+      "rule": "impI",
+      "refs": "7"
+    }
+  ]
+}

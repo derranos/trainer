@@ -1,0 +1,84 @@
+{
+  "id": "classic-9-2",
+  "title": "Упр. 9.2",
+  "topic": "Классическая логика",
+  "stage": "5. Классическая логика",
+  "difficulty": "Очень сложная",
+  "level": 14,
+  "source": "Упр. 9.2, формула Пирса",
+  "target": "|- ((p -> q) -> p) -> p",
+  "description": "Формула Пирса: один из самых трудных выводов раздела, требует классического разветвления.",
+  "allowedRules": [
+    "ax",
+    "impI",
+    "impE",
+    "andI",
+    "andE1",
+    "andE2",
+    "orI1",
+    "orI2",
+    "orE",
+    "notI",
+    "notE",
+    "botE",
+    "notNotE",
+    "tnd"
+  ],
+  "starter": [
+    {
+      "sequent": "(p -> q) -> p |- p v ~p",
+      "rule": "tnd",
+      "refs": ""
+    },
+    {
+      "sequent": "(p -> q) -> p, p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "(p -> q) -> p, ~p, p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "(p -> q) -> p, ~p, p |- ~p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "(p -> q) -> p, ~p, p |- bot",
+      "rule": "notE",
+      "refs": "3, 4"
+    },
+    {
+      "sequent": "(p -> q) -> p, ~p, p |- q",
+      "rule": "botE",
+      "refs": "5"
+    },
+    {
+      "sequent": "(p -> q) -> p, ~p |- p -> q",
+      "rule": "impI",
+      "refs": "6"
+    },
+    {
+      "sequent": "(p -> q) -> p, ~p |- (p -> q) -> p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "(p -> q) -> p, ~p |- p",
+      "rule": "impE",
+      "refs": "8, 7"
+    },
+    {
+      "sequent": "(p -> q) -> p |- p",
+      "rule": "orE",
+      "refs": "1, 2, 9"
+    },
+    {
+      "sequent": "|- ((p -> q) -> p) -> p",
+      "rule": "impI",
+      "refs": "10"
+    }
+  ]
+}

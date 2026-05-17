@@ -1,0 +1,116 @@
+{
+  "id": "fol-rel-3",
+  "title": "Евклидовость",
+  "topic": "Исчисление предикатов",
+  "stage": "6. Предикаты и отношения",
+  "difficulty": "Очень сложная",
+  "level": 17,
+  "source": "Симметричность и транзитивность влекут евклидовость",
+  "target": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)) |- forall x.forall y.forall z.(R(x,y) ^ R(x,z) -> R(y,z))",
+  "description": "Самая сложная предикатная задача текущего набора: нужно совместить симметрию, транзитивность и три введения ∀.",
+  "allowedRules": [
+    "ax",
+    "impI",
+    "impE",
+    "andI",
+    "andE1",
+    "andE2",
+    "orI1",
+    "orI2",
+    "orE",
+    "notI",
+    "notE",
+    "botE",
+    "forallE",
+    "forallI",
+    "existsI",
+    "weak"
+  ],
+  "starter": [
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(a,b) ^ R(a,c)",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(a,b)",
+      "rule": "andE1",
+      "refs": "1"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(a,c)",
+      "rule": "andE2",
+      "refs": "1"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- forall x.forall y.(R(x,y) -> R(y,x))",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- forall y.(R(a,y) -> R(y,a))",
+      "rule": "forallE",
+      "refs": "4"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(a,b) -> R(b,a)",
+      "rule": "forallE",
+      "refs": "5"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(b,a)",
+      "rule": "impE",
+      "refs": "6, 2"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z))",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- forall y.forall z.(R(b,y) ^ R(y,z) -> R(b,z))",
+      "rule": "forallE",
+      "refs": "8"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- forall z.(R(b,a) ^ R(a,z) -> R(b,z))",
+      "rule": "forallE",
+      "refs": "9"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(b,a) ^ R(a,c) -> R(b,c)",
+      "rule": "forallE",
+      "refs": "10"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(b,a) ^ R(a,c)",
+      "rule": "andI",
+      "refs": "7, 3"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(b,c)",
+      "rule": "impE",
+      "refs": "11, 12"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)) |- R(a,b) ^ R(a,c) -> R(b,c)",
+      "rule": "impI",
+      "refs": "13"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)) |- forall z.(R(a,b) ^ R(a,z) -> R(b,z))",
+      "rule": "forallI",
+      "refs": "14"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)) |- forall y.forall z.(R(a,y) ^ R(a,z) -> R(y,z))",
+      "rule": "forallI",
+      "refs": "15"
+    },
+    {
+      "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)) |- forall x.forall y.forall z.(R(x,y) ^ R(x,z) -> R(y,z))",
+      "rule": "forallI",
+      "refs": "16"
+    }
+  ]
+}

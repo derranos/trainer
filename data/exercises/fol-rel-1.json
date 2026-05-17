@@ -1,0 +1,51 @@
+{
+  "id": "fol-rel-1",
+  "title": "Практика 10.04.26",
+  "topic": "Исчисление предикатов",
+  "stage": "6. Предикаты и отношения",
+  "difficulty": "Сложная",
+  "level": 15,
+  "source": "Рефлексивность влечет сериальность",
+  "target": "forall x.R(x,x) |- forall x.exists y.R(x,y)",
+  "description": "Первый вывод с кванторами: из ∀x.R(x,x) получить ∀x.∃y.R(x,y).",
+  "allowedRules": [
+    "ax",
+    "impI",
+    "impE",
+    "andI",
+    "andE1",
+    "andE2",
+    "orI1",
+    "orI2",
+    "orE",
+    "notI",
+    "notE",
+    "botE",
+    "forallE",
+    "forallI",
+    "existsI",
+    "weak"
+  ],
+  "starter": [
+    {
+      "sequent": "forall x.R(x,x) |- forall x.R(x,x)",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "forall x.R(x,x) |- R(a,a)",
+      "rule": "forallE",
+      "refs": "1"
+    },
+    {
+      "sequent": "forall x.R(x,x) |- exists y.R(a,y)",
+      "rule": "existsI",
+      "refs": "2"
+    },
+    {
+      "sequent": "forall x.R(x,x) |- forall x.exists y.R(x,y)",
+      "rule": "forallI",
+      "refs": "3"
+    }
+  ]
+}

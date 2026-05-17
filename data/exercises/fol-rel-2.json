@@ -1,0 +1,71 @@
+{
+  "id": "fol-rel-2",
+  "title": "Плотность",
+  "topic": "Исчисление предикатов",
+  "stage": "6. Предикаты и отношения",
+  "difficulty": "Очень сложная",
+  "level": 16,
+  "source": "Рефлексивность влечет плотность",
+  "target": "forall x.R(x,x) |- forall x.forall y.(R(x,y) -> exists z.(R(x,z) ^ R(z,y)))",
+  "description": "Формализовать доказательство плотности через выбор z = x и аккуратное снятие гипотез.",
+  "allowedRules": [
+    "ax",
+    "impI",
+    "impE",
+    "andI",
+    "andE1",
+    "andE2",
+    "orI1",
+    "orI2",
+    "orE",
+    "notI",
+    "notE",
+    "botE",
+    "forallE",
+    "forallI",
+    "existsI",
+    "weak"
+  ],
+  "starter": [
+    {
+      "sequent": "forall x.R(x,x), R(a,b) |- forall x.R(x,x)",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "forall x.R(x,x), R(a,b) |- R(a,a)",
+      "rule": "forallE",
+      "refs": "1"
+    },
+    {
+      "sequent": "forall x.R(x,x), R(a,b) |- R(a,b)",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "forall x.R(x,x), R(a,b) |- R(a,a) ^ R(a,b)",
+      "rule": "andI",
+      "refs": "2, 3"
+    },
+    {
+      "sequent": "forall x.R(x,x), R(a,b) |- exists z.(R(a,z) ^ R(z,b))",
+      "rule": "existsI",
+      "refs": "4"
+    },
+    {
+      "sequent": "forall x.R(x,x) |- R(a,b) -> exists z.(R(a,z) ^ R(z,b))",
+      "rule": "impI",
+      "refs": "5"
+    },
+    {
+      "sequent": "forall x.R(x,x) |- forall y.(R(a,y) -> exists z.(R(a,z) ^ R(z,y)))",
+      "rule": "forallI",
+      "refs": "6"
+    },
+    {
+      "sequent": "forall x.R(x,x) |- forall x.forall y.(R(x,y) -> exists z.(R(x,z) ^ R(z,y)))",
+      "rule": "forallI",
+      "refs": "7"
+    }
+  ]
+}

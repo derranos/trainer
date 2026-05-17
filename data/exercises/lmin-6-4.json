@@ -1,0 +1,53 @@
+{
+  "id": "lmin-6-4",
+  "title": "Упр. 6.4",
+  "topic": "Lmin",
+  "stage": "2. Минимальная логика",
+  "difficulty": "Средняя",
+  "level": 4,
+  "source": "Упражнения по теории доказательств, упр. 6.4",
+  "target": "p -> q -> r |- q -> p -> r",
+  "description": "Перестановка аргументов: из функции, принимающей p затем q, получить функцию, принимающую q затем p.",
+  "allowedRules": [
+    "ax",
+    "impI",
+    "impE"
+  ],
+  "starter": [
+    {
+      "sequent": "p -> q -> r, q, p |- p -> q -> r",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p -> q -> r, q, p |- p",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p -> q -> r, q, p |- q -> r",
+      "rule": "impE",
+      "refs": "1, 2"
+    },
+    {
+      "sequent": "p -> q -> r, q, p |- q",
+      "rule": "ax",
+      "refs": ""
+    },
+    {
+      "sequent": "p -> q -> r, q, p |- r",
+      "rule": "impE",
+      "refs": "3, 4"
+    },
+    {
+      "sequent": "p -> q -> r, q |- p -> r",
+      "rule": "impI",
+      "refs": "5"
+    },
+    {
+      "sequent": "p -> q -> r |- q -> p -> r",
+      "rule": "impI",
+      "refs": "6"
+    }
+  ]
+}
