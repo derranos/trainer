@@ -1,7 +1,13 @@
 export async function saveExercise(exercise) {
+  const headers = { "Content-Type": "application/json" };
+  try {
+    const token = typeof window !== "undefined" ? window.localStorage.getItem("logic_auth_token") : null;
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+  } catch (_) {}
+
   const response = await fetch("/api/exercises", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify(exercise)
   });
 

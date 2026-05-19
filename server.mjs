@@ -1,11 +1,13 @@
 import { createServer } from "node:http";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, appendFile } from "node:fs/promises";
 import { createReadStream } from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const exerciseDir = path.join(root, "data", "exercises");
+const dataDir = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(root, "data");
+const exerciseDir = path.join(dataDir, "exercises");
 const manifestPath = path.join(exerciseDir, "manifest.json");
 const port = Number(process.env.PORT || 8000);
 
@@ -20,6 +22,22 @@ const mime = {
 
 createServer(async (req, res) => {
   try {
+    if (req.method === "POST" && req.url === "/api/register") {
+      sendJson(res, 403, { error: "Registration is disabled. Only the configured admin can sign in." });
+      return;
+    }
+    if (req.method === "POST" && req.url === "/api/login") {
+      await handleLogin(req, res);
+      return;
+    }
+    if (req.method === "POST" && req.url === "/api/submissions") {
+      await handleSubmission(req, res);
+      return;
+    }
+    if (req.method === "GET" && req.url === "/api/submissions") {
+      await handleGetSubmissions(req, res);
+      return;
+    }
     if (req.method === "POST" && req.url === "/api/exercises") {
       await saveExercise(req, res);
       return;
@@ -38,7 +56,118 @@ createServer(async (req, res) => {
   console.log(`Logic trainer: http://127.0.0.1:${port}/`);
 });
 
+// Helper paths
+const usersPath = path.join(dataDir, "users.json");
+const sessionsPath = path.join(dataDir, "sessions.json");
+const submissionsCsvPath = path.join(dataDir, "submissions.csv");
+const submissionsJsonlPath = path.join(dataDir, "submissions.jsonl");
+
+async function readJsonFileSafe(p) {
+  try {
+    const txt = await readFile(p, "utf8");
+    return JSON.parse(txt);
+  } catch (e) {
+    return null;
+  }
+}
+
+async function writeJsonFile(p, obj) {
+  await writeFile(p, `${JSON.stringify(obj, null, 2)}\n`, "utf8");
+}
+
+async function handleLogin(req, res) {
+  const body = await readJsonBody(req);
+  const username = String(body.username || "").trim();
+  const password = String(body.password || "");
+  if (!username || !password) return sendJson(res, 400, { error: "username and password required" });
+  const users = (await readJsonFileSafe(usersPath)) || [];
+  const user = users.find((u) => u.username === username);
+  if (!user) return sendJson(res, 401, { error: "invalid credentials" });
+  if (user.role !== "admin") return sendJson(res, 403, { error: "admin access only" });
+  const hash = crypto.scryptSync(password, user.salt, 64).toString("hex");
+  if (hash !== user.hash) return sendJson(res, 401, { error: "invalid credentials" });
+  await mkdir(dataDir, { recursive: true });
+  const sessions = (await readJsonFileSafe(sessionsPath)) || {};
+  const token = crypto.randomUUID();
+  const expires = Date.now() + 7 * 24 * 3600 * 1000;
+  sessions[token] = { username, expires };
+  await writeJsonFile(sessionsPath, sessions);
+  return sendJson(res, 200, { ok: true, token, username, role: user.role });
+}
+
+async function getSession(token) {
+  if (!token) return null;
+  const sessions = (await readJsonFileSafe(sessionsPath)) || {};
+  const s = sessions[token];
+  if (!s) return null;
+  if (s.expires && Date.now() > s.expires) return null;
+  return s;
+}
+
+async function handleSubmission(req, res) {
+  const body = await readJsonBody(req);
+  const auth = String(req.headers.authorization || "");
+  const token = auth.startsWith("Bearer ") ? auth.slice(7) : null;
+  const session = await getSession(token);
+  const username = session ? session.username : (body.username || "anonymous");
+  await mkdir(dataDir, { recursive: true });
+
+  // ensure CSV header
+  try {
+    await readFile(submissionsCsvPath, "utf8");
+  } catch (e) {
+    await writeFile(submissionsCsvPath, "timestamp,username,exerciseId,solved,lines,report\n", "utf8");
+  }
+
+  const entry = {
+    timestamp: new Date().toISOString(),
+    username,
+    exerciseId: body.exerciseId || "",
+    solved: Boolean(body.solved),
+    lines: body.lines || [],
+    report: body.report || null
+  };
+
+  function csvEscape(value) {
+    const s = typeof value === "string" ? value : JSON.stringify(value);
+    return `"${String(s).replace(/"/g, '""')}"`;
+  }
+
+  const row = [entry.timestamp, entry.username, entry.exerciseId, entry.solved ? "1" : "0", csvEscape(entry.lines), csvEscape(entry.report)].join(",");
+  await appendFile(submissionsCsvPath, `${row}\n`, "utf8");
+  await appendFile(submissionsJsonlPath, `${JSON.stringify(entry)}\n`, "utf8");
+  return sendJson(res, 200, { ok: true });
+}
+
+async function handleGetSubmissions(req, res) {
+  const auth = String(req.headers.authorization || "");
+  const token = auth.startsWith("Bearer ") ? auth.slice(7) : null;
+  const session = await getSession(token);
+  if (!session) return sendJson(res, 401, { error: "unauthorized" });
+  const users = (await readJsonFileSafe(usersPath)) || [];
+  const user = users.find((u) => u.username === session.username);
+  if (!user || user.role !== "admin") return sendJson(res, 403, { error: "forbidden" });
+  const lines = (await readJsonFileSafe(submissionsJsonlPath)) || null;
+  // if JSONL file exists, parse it manually
+  try {
+    const txt = await readFile(submissionsJsonlPath, "utf8");
+    const arr = txt.split(/\n/).filter(Boolean).map((l) => JSON.parse(l));
+    return sendJson(res, 200, { ok: true, submissions: arr });
+  } catch (e) {
+    return sendJson(res, 200, { ok: true, submissions: [] });
+  }
+}
+
 async function saveExercise(req, res) {
+  // Only admin may save exercises
+  const auth = String(req.headers.authorization || "");
+  const token = auth.startsWith("Bearer ") ? auth.slice(7) : null;
+  const session = await getSession(token);
+  if (!session) return sendJson(res, 401, { error: "unauthorized" });
+  const users = (await readJsonFileSafe(usersPath)) || [];
+  const user = users.find((u) => u.username === session.username);
+  if (!user || user.role !== "admin") return sendJson(res, 403, { error: "forbidden" });
+
   const exercise = await readJsonBody(req);
   const normalized = normalizeExercise(exercise);
   await mkdir(exerciseDir, { recursive: true });

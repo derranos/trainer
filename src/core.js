@@ -97,6 +97,12 @@
       arity: 1,
       description: "Из Γ ⊢ A[t/x] получить Γ ⊢ ∃x.A."
     }
+    ,
+    existsE: {
+      label: "E∃",
+      arity: 2,
+      description: "Из Γ ⊢ ∃x.A и Γ, A[a/x] ⊢ C получить Γ ⊢ C (a свежий)."
+    }
   };
 
   function atom(name) {
@@ -425,13 +431,53 @@
   }
 
   function canonical(formula) {
-    if (formula.type === "atom") return `atom:${formula.name}`;
-    if (formula.type === "bottom") return "bottom";
-    if (formula.type === "not") return `not(${canonical(formula.value)})`;
-    if (formula.type === "forall" || formula.type === "exists") {
-      return `${formula.type}:${formula.variable}(${canonical(formula.body)})`;
+    // Produce an alpha-normalized canonical representation of a formula.
+    const varMap = new Map();
+    let counter = 0;
+
+    function fresh() { return `v${counter++}`; }
+
+    function withBinding(name, fn) {
+      const old = varMap.has(name) ? varMap.get(name) : undefined;
+      const v = fresh();
+      varMap.set(name, v);
+      const res = fn();
+      if (old === undefined) varMap.delete(name);
+      else varMap.set(name, old);
+      return res;
     }
-    return `${formula.type}(${canonical(formula.left)},${canonical(formula.right)})`;
+
+    function termCanonicalFromText(text) {
+      const pred = parsePredicate(text);
+      if (!pred) return escapeText(text);
+      return `${pred.name}(${pred.args.map((a) => termCanonical(parseTerm(a))).join(',')})`;
+    }
+
+    function termCanonical(term) {
+      if (!term) return "";
+      if (!term.args) {
+        if (varMap.has(term.name)) return `var:${varMap.get(term.name)}`;
+        return `sym:${term.name}`;
+      }
+      return `app:${term.name}(${term.args.map((a) => termCanonical(a)).join(',')})`;
+    }
+
+    function escapeText(s) {
+      return String(s).replace(/[,()]/g, (m) => `_${m.charCodeAt(0)}_`);
+    }
+
+    function canon(f) {
+      if (!f) return "";
+      if (f.type === "atom") return `atom:${termCanonicalFromText(f.name)}`;
+      if (f.type === "bottom") return "bottom";
+      if (f.type === "not") return `not(${canon(f.value)})`;
+      if (f.type === "forall" || f.type === "exists") {
+        return withBinding(f.variable, () => `${f.type}:${varMap.get(f.variable)}(${canon(f.body)})`);
+      }
+      return `${f.type}(${canon(f.left)},${canon(f.right)})`;
+    }
+
+    return canon(formula);
   }
 
   function sameFormula(a, b) {
@@ -794,6 +840,45 @@
         return true;
       }
 
+      case "existsE": {
+        const existence = premises[0];
+        const branch = premises[1];
+        if (existence.conclusion.type !== "exists") {
+          throw new LogicError("E∃ требует посылку вида Γ ⊢ ∃x.A.");
+        }
+        // context of existence premise must match conclusion context
+        if (!sameContext(existence.ctx, conclusion.ctx)) {
+          throw new LogicError("В E∃ контекст первой посылки должен совпадать с контекстом заключения.");
+        }
+
+        // find instance A[a/x] in branch context
+        let found = null;
+        let foundTerm = null;
+        for (const f of branch.ctx) {
+          const t = matchInstance(existence.conclusion.body, f, existence.conclusion.variable);
+          if (t) {
+            found = f;
+            foundTerm = t;
+            break;
+          }
+        }
+        if (!found) {
+          throw new LogicError("Вторая посылка E∃ должна иметь дополнительную гипотезу A[a/x].");
+        }
+
+        const reduced = contextMinus(branch.ctx, found);
+        if (!sameContext(reduced, conclusion.ctx)) {
+          throw new LogicError("После снятия A[a/x] контекст ветви E∃ должен стать Γ (контекст заключения).");
+        }
+
+        // a must be fresh for Γ
+        if (termOccursInContext(foundTerm, conclusion.ctx) || termOccursInContext(foundTerm, existence.ctx)) {
+          throw new LogicError(`Для E∃ параметр "${foundTerm}" должен быть свежим для гипотез Γ.`);
+        }
+
+        return true;
+      }
+
       default:
         throw new LogicError(`Правило ${ruleId} пока не реализовано.`);
     }
@@ -958,13 +1043,79 @@
 
   function termOccursInContext(term, ctx) {
     if (!term || term === "__same__") return false;
-    return ctx.some((formula) => termOccursInFormula(term, formula));
+    const parsed = parseTerm(normalizeTermText(term));
+    if (!parsed.args) {
+      // simple identifier: check free variables
+      return ctx.some((formula) => freeVars(formula).has(parsed.name));
+    }
+    // complex term: check for exact free term occurrence in any formula
+    return ctx.some((formula) => collectFreeTermStrings(formula).has(parsed.raw));
   }
 
-  function termOccursInFormula(term, formula) {
-    const escaped = escapeRegExp(term);
-    const re = new RegExp(`(^|[^A-Za-zА-Яа-я0-9_'])${escaped}([^A-Za-zА-Яа-я0-9_']|$)`);
-    return re.test(canonical(formula));
+  function freeVars(formula, bound = new Set()) {
+    const result = new Set();
+
+    function collectVarsFromTerm(term) {
+      if (!term.args) {
+        if (!bound.has(term.name)) result.add(term.name);
+        return;
+      }
+      term.args.forEach(collectVarsFromTerm);
+    }
+
+    function walk(f, b) {
+      if (f.type === "atom") {
+        const pred = parsePredicate(f.name);
+        if (!pred) return;
+        pred.args.map(parseTerm).forEach(collectVarsFromTerm);
+        return;
+      }
+      if (f.type === "bottom") return;
+      if (f.type === "not") return walk(f.value, b);
+      if (f.type === "forall" || f.type === "exists") {
+        const nb = new Set(b);
+        nb.add(f.variable);
+        return walk(f.body, nb);
+      }
+      // binary
+      walk(f.left, b);
+      walk(f.right, b);
+    }
+
+    walk(formula, bound);
+    return result;
+  }
+
+  function collectFreeTermStrings(formula, bound = new Set()) {
+    const set = new Set();
+
+    function termContainsBoundVar(term) {
+      if (!term.args) return bound.has(term.name);
+      return term.args.some(termContainsBoundVar);
+    }
+
+    function walk(f, b) {
+      if (f.type === "atom") {
+        const pred = parsePredicate(f.name);
+        if (!pred) return;
+        pred.args.map(parseTerm).forEach((t) => {
+          if (!termContainsBoundVar(t)) set.add(t.raw);
+        });
+        return;
+      }
+      if (f.type === "bottom") return;
+      if (f.type === "not") return walk(f.value, b);
+      if (f.type === "forall" || f.type === "exists") {
+        const nb = new Set(b);
+        nb.add(f.variable);
+        return walk(f.body, nb);
+      }
+      walk(f.left, b);
+      walk(f.right, b);
+    }
+
+    walk(formula, bound);
+    return set;
   }
 
   function escapeRegExp(source) {

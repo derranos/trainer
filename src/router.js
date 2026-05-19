@@ -5,8 +5,14 @@ export function parseRoute() {
   if (parts[0] === "task" && parts[1]) {
     return { name: "task", id: parts[1] };
   }
+  if (parts[0] === "login") {
+    return { name: "login" };
+  }
   if (parts[0] === "rules") {
     return { name: "rules" };
+  }
+  if (parts[0] === "guide") {
+    return { name: "guide" };
   }
   if (parts[0] === "builder") {
     return { name: "builder" };

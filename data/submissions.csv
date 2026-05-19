@@ -1,0 +1,2 @@
+timestamp,username,exerciseId,solved,lines,report
+2026-05-17T14:41:09.043Z,testuser,lmin-6-1,1,"[{""sequent"":""p |- p"",""rule"":""ax"",""refs"":""""}]","{""solved"":true}"

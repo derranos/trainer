@@ -3,6 +3,7 @@ import { navigate } from "../router.js";
 import { mathHTML } from "../components/mathRenderer.js";
 import { proofEditor } from "../components/proofEditor.js";
 import { appState, clearReport, currentLines, currentReport, setCurrentLines, setReport } from "../state.js";
+import { getUser, logout } from "../services/auth.js";
 
 const Core = window.LogicCore;
 
@@ -39,7 +40,22 @@ export function taskView({ exercise, onRerender }) {
           onRerender();
         },
         onValidate: () => {
-          setReport(exercise.id, Core.validateProof(lines, exercise.target));
+          const report = Core.validateProof(lines, exercise.target);
+          setReport(exercise.id, report);
+          (async () => {
+            try {
+              const token = typeof window !== 'undefined' ? window.localStorage.getItem('logic_auth_token') : null;
+              const headers = { 'Content-Type': 'application/json' };
+              if (token) headers.Authorization = `Bearer ${token}`;
+              await fetch('/api/submissions', {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ exerciseId: exercise.id, lines, report, solved: report.solved })
+              });
+            } catch (e) {
+              // ignore
+            }
+          })();
           onRerender();
         },
         onLoadSample: () => {
@@ -55,6 +71,9 @@ export function taskView({ exercise, onRerender }) {
 }
 
 function topBar(exercise) {
+  const user = getUser();
+  const isAdmin = user && user.role === 'admin';
+
   return el("header", { className: "topbar" }, [
     el("button", { className: "secondary-button", onClick: () => navigate("#/") }, "← Каталог"),
     el("div", { className: "topbar-title" }, [
@@ -62,8 +81,14 @@ function topBar(exercise) {
       el("h1", {}, exercise.title)
     ]),
     el("div", { className: "topbar-actions" }, [
-      el("a", { className: "secondary-button", href: "#/builder" }, "Конструктор"),
-      el("a", { className: "secondary-button", href: "#/rules" }, "Правила")
+      isAdmin ? el("a", { className: "secondary-button", href: "#/builder" }, "Конструктор") : null,
+      el("a", { className: "secondary-button", href: "#/guide" }, "Гайд"),
+      el("a", { className: "secondary-button", href: "#/rules" }, "Правила"),
+      (function () {
+        const user = getUser();
+        if (!user) return el("a", { className: "text-link", href: "#/login" }, "Войти");
+        return [el("span", {}, user.username), el("button", { className: "secondary-button", onClick: () => { logout(); navigate('#/'); } }, "Выйти")];
+      })()
     ])
   ]);
 }

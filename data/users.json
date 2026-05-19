@@ -1,0 +1,14 @@
+[
+  {
+    "username": "admin",
+    "salt": "9ddf17ce5fce41dc9a5af10507d6640b",
+    "hash": "6cf56598d1a5dba2aee9e1460935434325cc80f085fcd5904073b6bf0286725ae60262ae05ddfd697b84d878d385ec7ddf5f2105066463cf4e92a33b2b58e813",
+    "role": "admin"
+  },
+  {
+    "username": "testuser",
+    "salt": "7488499ddd037ae8468ebd23a6411f78",
+    "hash": "95d1af9545682ba57792f05b9dd6b19d9fe668680bc464a94c9172500943aa57cf62a55bc267c0b4536f18d4ecf84a27a7ff94adcb205be1f7c85b4786eef9d9",
+    "role": "user"
+  }
+]

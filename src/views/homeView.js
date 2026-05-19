@@ -1,6 +1,7 @@
 import { el, groupBy, plural } from "../utils/dom.js";
 import { navigate } from "../router.js";
 import { mathHTML } from "../components/mathRenderer.js";
+import { getUser, logout } from "../services/auth.js";
 
 export function homeView({ manifest, filters, onFilterChange }) {
   const topics = ["Все", ...new Set(manifest.map((item) => item.topic))];
@@ -16,10 +17,23 @@ export function homeView({ manifest, filters, onFilterChange }) {
     el("section", { className: "catalog-toolbar" }, [
       filterGroup("Тема", topics, filters.topic, (topic) => onFilterChange({ topic })),
       filterGroup("Сложность", difficulties, filters.difficulty, (difficulty) => onFilterChange({ difficulty })),
-      el("div", { className: "catalog-links" }, [
-        el("a", { className: "text-link", href: "#/rules" }, "Справочник правил"),
-        el("a", { className: "primary-button", href: "#/builder" }, "Создать задачу")
-      ])
+      (function () {
+        const user = getUser();
+        const isAdmin = user && user.role === "admin";
+        const links = [];
+        links.push(el("a", { className: "text-link", href: "#/guide" }, "Гайд"));
+        links.push(el("a", { className: "text-link", href: "#/rules" }, "Справочник правил"));
+        if (!user) {
+          links.push(el("a", { className: "text-link", href: "#/login" }, "Войти"));
+        } else {
+          links.push(el("span", { className: "account-name" }, user.username));
+          links.push(el("button", { className: "secondary-button", onClick: () => { logout(); navigate('#/'); } }, "Выйти"));
+        }
+        if (isAdmin) {
+          links.push(el("a", { className: "primary-button", href: "#/builder" }, "Создать задачу"));
+        }
+        return el("div", { className: "catalog-links" }, links);
+      })()
     ]),
     el("section", { className: "course-catalog" },
       Array.from(stages.entries()).map(([stage, items]) => stageBlock(stage, items))

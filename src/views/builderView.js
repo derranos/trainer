@@ -4,6 +4,7 @@ import { navigate } from "../router.js";
 import { saveExercise } from "../services/exerciseSaver.js";
 import { appState } from "../state.js";
 import { el, groupBy } from "../utils/dom.js";
+import { getUser } from "../services/auth.js";
 
 const Core = window.LogicCore;
 
@@ -25,6 +26,25 @@ let builderReport = null;
 let saveState = { type: "idle", message: "Заполните поля, проверьте эталонное решение и сохраните задачу." };
 
 export function builderView({ manifest, onSaved, onRerender }) {
+  const user = getUser();
+  if (!user || user.role !== 'admin') {
+    return el('main', { className: 'screen builder-screen' }, [
+      el('header', { className: 'topbar' }, [
+        el('button', { className: 'secondary-button', onClick: () => navigate('#/') }, '← Каталог'),
+        el('div', { className: 'topbar-title' }, [el('span', {}, 'Редактор курса'), el('h1', {}, 'Доступ запрещён')])
+      ]),
+      el('section', { className: 'login-container' }, [
+        el('div', { className: 'login-panel' }, [
+          el('h2', {}, 'Нужен вход администратора'),
+          el('p', {}, 'Создание задач доступно только после входа в админский аккаунт. Без входа можно решать задачи и читать гайд.'),
+          el('div', { className: 'login-actions' }, [
+            el('a', { className: 'primary-button', href: '#/login' }, 'Войти'),
+            el('a', { className: 'secondary-button', href: '#/guide' }, 'Открыть гайд')
+          ])
+        ])
+      ])
+    ]);
+  }
   if (!draft.id) {
     draft.level = Math.max(0, ...manifest.map((item) => item.level)) + 1;
   }
@@ -42,6 +62,7 @@ export function builderView({ manifest, onSaved, onRerender }) {
     topBar(),
     el("section", { className: "builder-layout" }, [
       el("aside", { className: "builder-panel" }, [
+        workflowPanel(),
         metaForm(manifest, () => {
           builderReport = null;
           saveState = { type: "idle", message: "Изменения еще не сохранены." };
@@ -97,7 +118,23 @@ function topBar() {
       el("span", {}, "Редактор курса"),
       el("h1", {}, "Конструктор задач")
     ]),
-    el("a", { className: "secondary-button", href: "#/rules" }, "Правила")
+    el("div", { className: "topbar-actions" }, [
+      el("a", { className: "secondary-button", href: "#/guide" }, "Гайд"),
+      el("a", { className: "secondary-button", href: "#/rules" }, "Правила")
+    ])
+  ]);
+}
+
+function workflowPanel() {
+  return el("section", { className: "info-panel builder-help" }, [
+    el("span", { className: "section-label" }, "Порядок работы"),
+    el("ol", {}, [
+      el("li", {}, "Заполните метаданные и цель задачи."),
+      el("li", {}, "Выберите правила, которые разрешены студенту."),
+      el("li", {}, "Введите эталонное доказательство в таблице."),
+      el("li", {}, "Нажмите «Проверить» и исправьте ошибки."),
+      el("li", {}, "Сохраните задачу только после успешной проверки.")
+    ])
   ]);
 }
 
@@ -108,15 +145,15 @@ function metaForm(manifest, rerender) {
 
   return el("section", { className: "info-panel builder-form" }, [
     el("span", { className: "section-label" }, "Метаданные"),
-    field("id", "id файла", "schema-custom", rerender),
-    field("title", "Название", "Схема 4", rerender),
-    field("topic", "Тема", topics[topics.length - 1] || "Схемы доказательств", rerender),
-    field("stage", "Этап курса", stages[stages.length - 1] || "7. Схемы доказательств", rerender),
+    field("id", "id файла", "schema-custom", rerender, "text", "Латиница, цифры, дефис или подчеркивание. Например: schema-4."),
+    field("title", "Название", "Схема 4", rerender, "text", "Короткое имя карточки в каталоге."),
+    field("topic", "Тема", topics[topics.length - 1] || "Схемы доказательств", rerender, "text", "Группа задач для фильтра на главной странице."),
+    field("stage", "Этап курса", stages[stages.length - 1] || "7. Схемы доказательств", rerender, "text", "Раздел курса, внутри которого появится задача."),
     selectField("difficulty", "Сложность", difficulties, rerender),
-    field("level", "Уровень", "21", rerender, "number"),
-    field("source", "Источник", "Авторская задача", rerender),
-    textArea("description", "Описание", "Что должен научиться делать студент", rerender),
-    formulaField("target", "Цель", "|- p -> p", rerender)
+    field("level", "Уровень", "21", rerender, "number", "Число задает порядок задачи в каталоге."),
+    field("source", "Источник", "Авторская задача", rerender, "text", "Откуда взята задача или зачем она добавлена."),
+    textArea("description", "Описание", "Что должен научиться делать студент", rerender, "Подсказка на карточке и в задаче. Пишите простым учебным языком."),
+    formulaField("target", "Цель", "|- p -> p", rerender, "Итоговая секвенция, которую должно доказать последнее корректное действие.")
   ]);
 }
 
@@ -136,6 +173,7 @@ function rulesPicker(rerender) {
 function savePanel(onSaved, rerender) {
   return el("section", { className: "info-panel" }, [
     el("span", { className: "section-label" }, "Сохранение"),
+    el("p", {}, "Сохранение доступно только если эталонное доказательство полностью доказывает цель."),
     el("div", { className: `save-state ${saveState.type}` }, saveState.message),
     el("button", {
       className: "primary-button wide-button",
@@ -172,7 +210,7 @@ function previewPanel() {
   ]);
 }
 
-function field(key, label, placeholder, rerender, type = "text") {
+function field(key, label, placeholder, rerender, type = "text", hint = "") {
   return el("label", { className: "form-field" }, [
     el("span", {}, label),
     el("input", {
@@ -184,11 +222,12 @@ function field(key, label, placeholder, rerender, type = "text") {
         saveState = { type: "idle", message: "Изменения еще не сохранены." };
       },
       onBlur: rerender
-    })
+    }),
+    hint ? el("small", {}, hint) : null
   ]);
 }
 
-function formulaField(key, label, placeholder, rerender) {
+function formulaField(key, label, placeholder, rerender, hint = "") {
   const preview = el("div", { className: "formula-preview", html: mathHTML(draft[key] || "|- A") });
   return el("label", { className: "form-field" }, [
     el("span", {}, label),
@@ -204,11 +243,12 @@ function formulaField(key, label, placeholder, rerender) {
       },
       onBlur: rerender
     }),
+    hint ? el("small", {}, hint) : null,
     preview
   ]);
 }
 
-function textArea(key, label, placeholder, rerender) {
+function textArea(key, label, placeholder, rerender, hint = "") {
   return el("label", { className: "form-field" }, [
     el("span", {}, label),
     el("textarea", {
@@ -218,7 +258,8 @@ function textArea(key, label, placeholder, rerender) {
         saveState = { type: "idle", message: "Изменения еще не сохранены." };
       },
       onBlur: rerender
-    }, draft[key])
+    }, draft[key]),
+    hint ? el("small", {}, hint) : null
   ]);
 }
 
