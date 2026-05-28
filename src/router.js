@@ -15,7 +15,8 @@ export function parseRoute() {
     return { name: "guide" };
   }
   if (parts[0] === "builder") {
-    return { name: "builder" };
+    const mode = ["new", "edit", "copy"].includes(parts[1]) ? parts[1] : "new";
+    return { name: "builder", mode, id: parts[2] || null };
   }
   return { name: "home" };
 }

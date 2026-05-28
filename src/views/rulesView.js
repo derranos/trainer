@@ -17,7 +17,7 @@ export function rulesView() {
       ]),
       el("div", { className: "topbar-actions" }, [
         el("a", { className: "secondary-button", href: "#/guide" }, "Гайд"),
-        isAdmin ? el("a", { className: "secondary-button", href: "#/builder" }, "Конструктор") : null
+        isAdmin ? el("a", { className: "secondary-button", href: "#/builder/new" }, "Конструктор") : null
       ])
     ]),
     el("section", { className: "rules-grid" }, Object.entries(Core.RULES).map(([id, rule]) => {

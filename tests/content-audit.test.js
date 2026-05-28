@@ -19,6 +19,9 @@ for (const meta of manifest.exercises) {
   for (const key of requiredMeta) {
     assert.ok(meta[key] !== undefined && meta[key] !== "", `${meta.id || "unknown"} missing manifest field ${key}`);
   }
+  if (meta.tags !== undefined) assert.ok(Array.isArray(meta.tags), `${meta.id} manifest tags should be an array`);
+  if (meta.learningGoal !== undefined) assert.strictEqual(typeof meta.learningGoal, "string", `${meta.id} manifest learningGoal should be a string`);
+  assert.strictEqual(meta.authorNotes, undefined, `${meta.id} manifest should not expose authorNotes`);
   assert.match(meta.id, /^[a-z0-9_-]+$/);
   assert.ok(!ids.has(meta.id), `duplicate exercise id ${meta.id}`);
   assert.ok(!levels.has(meta.level), `duplicate exercise level ${meta.level}`);
@@ -32,6 +35,10 @@ for (const meta of manifest.exercises) {
   for (const key of requiredExercise) {
     assert.ok(exercise[key] !== undefined && exercise[key] !== "", `${meta.id} missing exercise field ${key}`);
   }
+  if (exercise.learningGoal !== undefined) assert.strictEqual(typeof exercise.learningGoal, "string", `${meta.id} learningGoal should be a string`);
+  if (exercise.tags !== undefined) assert.ok(Array.isArray(exercise.tags), `${meta.id} tags should be an array`);
+  if (exercise.hints !== undefined) assert.ok(Array.isArray(exercise.hints), `${meta.id} hints should be an array`);
+  if (exercise.authorNotes !== undefined) assert.strictEqual(typeof exercise.authorNotes, "string", `${meta.id} authorNotes should be a string`);
   for (const key of ["id", "title", "topic", "stage", "difficulty", "level", "source", "target", "description"]) {
     assert.deepStrictEqual(exercise[key], meta[key], `${meta.id} manifest mismatch for ${key}`);
   }

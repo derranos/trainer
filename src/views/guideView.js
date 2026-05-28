@@ -15,7 +15,7 @@ export function guideView() {
       ]),
       el("div", { className: "topbar-actions" }, [
         el("a", { className: "secondary-button", href: "#/rules" }, "Правила"),
-        isAdmin ? el("a", { className: "primary-button", href: "#/builder" }, "Создать задачу") : null
+        isAdmin ? el("a", { className: "primary-button", href: "#/builder/new" }, "Создать задачу") : null
       ])
     ]),
     el("section", { className: "guide-layout" }, [

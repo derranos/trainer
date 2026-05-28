@@ -54,8 +54,38 @@ async function render() {
   }
 
   if (route.name === "builder") {
+    let sourceExercise = null;
+    let sourceError = null;
+    if (route.id) {
+      if (!appState.manifest.length && !appState.manifestError) {
+        root.appendChild(builderView({
+          manifest: appState.manifest,
+          mode: route.mode,
+          sourceId: route.id,
+          sourceExercise: null,
+          sourceLoading: true,
+          onSaved: async (exercise) => {
+            appState.exerciseCache.set(exercise.id, exercise);
+            appState.manifest = await loadManifest();
+            await render();
+          },
+          onRerender: render
+        }));
+        return;
+      }
+      try {
+        sourceExercise = appState.exerciseCache.get(route.id) || await loadExercise(route.id, appState.manifest);
+        appState.exerciseCache.set(route.id, sourceExercise);
+      } catch (error) {
+        sourceError = error;
+      }
+    }
     root.appendChild(builderView({
       manifest: appState.manifest,
+      mode: route.mode,
+      sourceId: route.id,
+      sourceExercise,
+      sourceError,
       onSaved: async (exercise) => {
         appState.exerciseCache.set(exercise.id, exercise);
         appState.manifest = await loadManifest();

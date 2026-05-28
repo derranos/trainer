@@ -11,8 +11,7 @@ const SYMBOLS = [
   ["∨", " ∨ "],
   ["⊥", "⊥"],
   ["∀", "∀x."],
-  ["∃", "∃x."],
-  ["λ", "λ"]
+  ["∃", "∃x."]
 ];
 
 export function proofEditor({
@@ -23,12 +22,14 @@ export function proofEditor({
   onDirty,
   onStructureChange,
   onValidate,
-  onLoadSample
+  onLoadSample,
+  context = "task"
 }) {
-  const body = el("tbody");
-
-  lines.forEach((line, index) => {
-    body.appendChild(proofRow({
+  return el("section", { className: "proof-workbench" }, [
+    header(exercise, lines, onValidate, onLoadSample),
+    smartCoach(exercise, lines, report, context),
+    symbolBar(focusedInputRef),
+    el("div", { className: "proof-card-list" }, lines.map((line, index) => proofRow({
       exercise,
       line,
       index,
@@ -37,48 +38,43 @@ export function proofEditor({
       focusedInputRef,
       onDirty,
       onStructureChange
-    }));
-  });
-
-  return el("section", { className: "proof-workbench" }, [
-    el("div", { className: "workbench-head" }, [
-      el("div", {}, [
-        el("h2", {}, "Доказательство"),
-        el("p", {}, `${lines.length} ${plural(lines.length, "строка", "строки", "строк")} · проверка каждого шага`)
-      ]),
-      el("div", { className: "workbench-actions" }, [
-        el("button", { className: "secondary-button", onClick: () => addLine(exercise, lines, onStructureChange) }, "+ строка"),
-        el("button", { className: "secondary-button", onClick: onLoadSample }, "Эталонный пример"),
-        el("button", { className: "primary-button", onClick: onValidate }, "Проверить")
-      ])
-    ]),
-    symbolBar(focusedInputRef),
-    el("div", { className: "proof-table-wrap" }, [
-      el("table", { className: "proof-table" }, [
-        el("thead", {}, [
-          el("tr", {}, [
-            el("th", { className: "col-num" }, "#"),
-            el("th", {}, "Секвенция"),
-            el("th", { className: "col-rule" }, "Правило"),
-            el("th", { className: "col-refs" }, "Ссылки"),
-            el("th", { className: "col-status" }, "Статус"),
-            el("th", { className: "col-action" }, "")
-          ])
-        ]),
-        body
-      ])
+    }))),
+    el("div", { className: "proof-toolbar-bottom" }, [
+      el("button", { className: "secondary-button", onClick: () => addLine(exercise, lines, onStructureChange) }, "+ Добавить строку"),
+      el("button", { className: "primary-button", onClick: onValidate }, "Проверить доказательство")
     ]),
     resultBox(report),
     derivationGuide(lines, report)
   ]);
 }
 
+function header(exercise, lines, onValidate, onLoadSample) {
+  return el("div", { className: "workbench-head" }, [
+    el("div", {}, [
+      el("span", { className: "section-label" }, "Рабочее место"),
+      el("h2", {}, "Доказательство"),
+      el("p", {}, `${lines.length} ${plural(lines.length, "строка", "строки", "строк")} · цель всегда перед глазами`)
+    ]),
+    el("div", { className: "goal-summary compact" }, [
+      el("span", {}, "Цель"),
+      el("div", { html: mathHTML(exercise.target || "|- A") })
+    ]),
+    el("div", { className: "workbench-actions" }, [
+      el("button", { className: "secondary-button", onClick: onLoadSample }, "Стартовый шаблон"),
+      el("button", { className: "primary-button", onClick: onValidate }, "Проверить")
+    ])
+  ]);
+}
+
 function proofRow({ exercise, line, index, result, lines, focusedInputRef, onDirty, onStructureChange }) {
   const preview = liveFormulaPreview(line);
+  const ruleInfo = el("p", { className: "rule-help" }, ruleDescription(line.rule));
+  const refsId = `refs-${index + 1}-${exercise.id || "draft"}`;
+
   const sequentInput = el("input", {
     className: "proof-input",
     value: line.sequent,
-    placeholder: "например: p |- p",
+    placeholder: index === 0 ? "например: p ⊢ p" : "следующая секвенция",
     onInput: (event) => {
       const before = event.target.value;
       const normalized = normalizeInputSymbols(before);
@@ -100,7 +96,8 @@ function proofRow({ exercise, line, index, result, lines, focusedInputRef, onDir
   const refsInput = el("input", {
     className: "refs-input",
     value: line.refs,
-    placeholder: "1, 2",
+    list: refsId,
+    placeholder: refsPlaceholder(index, line.rule),
     onInput: (event) => {
       line.refs = event.target.value;
       markDirty(event.target);
@@ -111,27 +108,52 @@ function proofRow({ exercise, line, index, result, lines, focusedInputRef, onDir
     }
   });
 
-  return el("tr", {}, [
-    el("td", { className: "row-num" }, String(index + 1)),
-    el("td", {}, [
-      sequentInput,
-      preview
+  const select = ruleSelect(exercise.allowedRules, line, () => {
+    ruleInfo.textContent = ruleDescription(line.rule);
+    refsInput.placeholder = refsPlaceholder(index, line.rule);
+    markDirty(select);
+    onDirty();
+  });
+
+  return el("article", { className: `proof-row-card ${result ? (result.ok ? "ok" : "error") : "idle"}` }, [
+    el("div", { className: "proof-row-index" }, [
+      el("strong", {}, String(index + 1)),
+      statusPill(result)
     ]),
-    el("td", {}, ruleSelect(exercise.allowedRules, line, onDirty)),
-    el("td", {}, refsInput),
-    el("td", {}, statusPill(result)),
-    el("td", {}, el("button", {
-      className: "row-remove",
-      title: "Удалить строку",
-      onClick: () => {
-        if (lines.length === 1) {
-          lines[0] = { sequent: "", rule: exercise.allowedRules[0] || "ax", refs: "" };
-        } else {
-          lines.splice(index, 1);
+    el("div", { className: "proof-row-main" }, [
+      el("label", { className: "proof-field wide" }, [
+        el("span", {}, "Секвенция"),
+        sequentInput,
+        preview
+      ]),
+      el("div", { className: "proof-row-controls" }, [
+        el("label", { className: "proof-field" }, [
+          el("span", {}, "Правило"),
+          select,
+          ruleInfo
+        ]),
+        el("label", { className: "proof-field" }, [
+          el("span", {}, "Ссылки"),
+          refsInput,
+          refsDatalist(refsId, lines, index),
+          el("small", {}, "Номера предыдущих строк, например: 1, 2.")
+        ])
+      ])
+    ]),
+    el("div", { className: "proof-row-actions" }, [
+      el("button", {
+        className: "row-remove",
+        title: "Удалить строку",
+        onClick: () => {
+          if (lines.length === 1) {
+            lines[0] = { sequent: "", rule: exercise.allowedRules[0] || "ax", refs: "" };
+          } else {
+            lines.splice(index, 1);
+          }
+          onStructureChange();
         }
-        onStructureChange();
-      }
-    }, "×"))
+      }, "×")
+    ])
   ]);
 }
 
@@ -140,34 +162,148 @@ function ruleSelect(allowedRules, line, onChange) {
     className: "rule-select",
     onChange: (event) => {
       line.rule = event.target.value;
-      markDirty(event.target);
       onChange();
     }
   });
 
   allowedRules.forEach((ruleId) => {
     const rule = Core.RULES[ruleId];
-    const option = el("option", { value: ruleId }, rule ? rule.label : ruleId);
+    const option = el("option", { value: ruleId }, rule ? `${rule.label} · ${shortRuleName(ruleId)}` : ruleId);
     if (line.rule === ruleId) option.selected = true;
     select.appendChild(option);
   });
-
   return select;
+}
+
+function refsDatalist(id, lines, index) {
+  const previous = lines.slice(0, index);
+  return el("datalist", { id }, previous.map((line, i) => {
+    return el("option", { value: String(i + 1) }, line.sequent || `строка ${i + 1}`);
+  }));
+}
+
+function refsPlaceholder(index, ruleId) {
+  const arity = Core.RULES[ruleId]?.arity ?? 0;
+  if (arity === 0) return "не нужны";
+  if (index === 0) return "сначала нужна предыдущая строка";
+  return arity === 1 ? "например: 1" : "например: 1, 2";
 }
 
 function statusPill(result) {
   if (!result) return el("span", { className: "status-pill idle" }, "не проверено");
-  return el("span", { className: `status-pill ${result.ok ? "ok" : "error"}` }, result.message);
+  return el("span", { className: `status-pill ${result.ok ? "ok" : "error"}` }, result.ok ? "верно" : "ошибка");
+}
+
+function smartCoach(exercise, lines, report, context) {
+  const focus = buildFocus(exercise, lines, report, context);
+  return el("aside", { className: `coach-card ${focus.kind}` }, [
+    el("div", {}, [
+      el("span", { className: "section-label" }, focus.label),
+      el("h3", {}, focus.title),
+      el("p", {}, focus.text)
+    ]),
+    focus.extra ? el("div", { className: "coach-extra" }, focus.extra) : null
+  ]);
+}
+
+function buildFocus(exercise, lines, report, context) {
+  if (report?.solved) {
+    return {
+      kind: "ok",
+      label: "Готово",
+      title: context === "builder" ? "Эталон доказывает цель" : "Задача решена",
+      text: `Корректных строк: ${report.validCount} из ${report.totalCount}. Последняя строка совпала с целью.`
+    };
+  }
+
+  const badIndex = report?.results?.findIndex((item) => !item.ok) ?? -1;
+  if (badIndex >= 0) {
+    const message = report.results[badIndex].message;
+    return {
+      kind: "error",
+      label: "Что исправить",
+      title: `Посмотрите строку ${badIndex + 1}`,
+      text: humanizeError(message),
+      extra: el("code", {}, message)
+    };
+  }
+
+  const authorHint = Array.isArray(exercise.hints) && exercise.hints.length ? exercise.hints[0] : null;
+  const next = suggestNextStep(exercise, lines);
+  return {
+    kind: "idle",
+    label: "Следующий шаг",
+    title: next.title,
+    text: next.text,
+    extra: authorHint ? el("span", {}, `Подсказка автора: ${authorHint}`) : null
+  };
+}
+
+function suggestNextStep(exercise, lines) {
+  const last = lines[lines.length - 1];
+  if (!String(last?.sequent || "").trim()) {
+    return {
+      title: "Заполните пустую строку",
+      text: "Слева пишутся гипотезы, справа после ⊢ пишется выводимая формула. Начать часто проще с ax."
+    };
+  }
+
+  try {
+    const target = Core.parseSequent(exercise.target);
+    if (target.conclusion.type === "imp") {
+      return {
+        title: "Цель похожа на импликацию",
+        text: "Для A → B обычно удобно временно добавить A слева от ⊢, доказать B, а затем применить I→."
+      };
+    }
+    if (target.conclusion.type === "and") {
+      return {
+        title: "Цель похожа на конъюнкцию",
+        text: "Для A ∧ B обычно нужно отдельно получить A и B, затем объединить их правилом I∧."
+      };
+    }
+    if (target.conclusion.type === "not") {
+      return {
+        title: "Цель похожа на отрицание",
+        text: "Для ¬A часто начинают с временной гипотезы A и выводят противоречие ⊥."
+      };
+    }
+  } catch (_) {
+    return {
+      title: "Проверьте цель задачи",
+      text: "Цель пока не распознается как секвенция. Используйте вид Γ ⊢ A или |- A."
+    };
+  }
+
+  return {
+    title: "Проверьте текущее доказательство",
+    text: "Когда строка выглядит правдоподобно, нажмите «Проверить»: система покажет первую точную проблему."
+  };
+}
+
+function humanizeError(message) {
+  const text = String(message || "");
+  if (text.includes("Ссылка") || text.includes("ссыл")) return "Проверьте поле «Ссылки»: нужны номера уже существующих предыдущих строк.";
+  if (text.includes("ax")) return "Для ax формула справа от ⊢ должна уже быть среди гипотез слева.";
+  if (text.includes("I→")) return "Для I→ посылка должна доказывать правую часть импликации при добавленной левой части как гипотезе.";
+  if (text.includes("E→")) return "Для E→ нужны две строки: импликация A → B и отдельно доказанное A.";
+  if (text.includes("контекст") || text.includes("Контекст")) return "Сравните гипотезы слева от ⊢: правило требует, чтобы контексты совпадали или менялись строго определенным образом.";
+  if (text.includes("квантор") || text.includes("∀") || text.includes("∃")) return "В правилах с кванторами проверьте подстановку терма и свежесть переменной.";
+  if (text.includes("Пустая") || text.includes("Введите")) return "Заполните секвенцию в формате «гипотезы ⊢ вывод».";
+  return "Правило выбрано верно только тогда, когда текущая строка точно следует из указанных ссылок.";
 }
 
 function symbolBar(focusedInputRef) {
-  return el("div", { className: "symbol-strip" }, SYMBOLS.map(([label, value]) => {
-    return el("button", {
-      className: "symbol-button",
-      title: `Вставить ${label}`,
-      onClick: () => insertSymbol(focusedInputRef, value)
-    }, label);
-  }));
+  return el("div", { className: "symbol-strip" }, [
+    el("span", {}, "Вставить символ"),
+    ...SYMBOLS.map(([label, value]) => {
+      return el("button", {
+        className: "symbol-button",
+        title: `Вставить ${label}`,
+        onClick: () => insertSymbol(focusedInputRef, value)
+      }, label);
+    })
+  ]);
 }
 
 function insertSymbol(focusedInputRef, value) {
@@ -189,7 +325,7 @@ function addLine(exercise, lines, onChange) {
 
 function resultBox(report) {
   if (!report) {
-    return el("div", { className: "result" }, "Заполните строки и нажмите «Проверить».");
+    return el("div", { className: "result" }, "Заполните строки и нажмите «Проверить». Ошибки появятся прямо рядом со строками.");
   }
 
   const text = report.solved
@@ -202,7 +338,7 @@ function resultBox(report) {
 function liveFormulaPreview(line) {
   const hasText = Boolean(String(line.sequent || "").trim());
   return el("div", { className: `formula-preview ${hasText ? "" : "empty"}` }, [
-    el("span", {}, "LaTeX-превью"),
+    el("span", {}, "Как это читается"),
     el("div", { className: "formula-preview-math", html: mathHTML(hasText ? line.sequent : "Γ ⊢ A") })
   ]);
 }
@@ -211,9 +347,7 @@ function refreshPreview(preview, source) {
   const hasText = Boolean(String(source || "").trim());
   preview.className = `formula-preview ${hasText ? "" : "empty"}`;
   const formulaNode = preview.querySelector(".formula-preview-math");
-  if (formulaNode) {
-    formulaNode.innerHTML = mathHTML(hasText ? source : "Γ ⊢ A");
-  }
+  if (formulaNode) formulaNode.innerHTML = mathHTML(hasText ? source : "Γ ⊢ A");
 }
 
 function markDirty(origin) {
@@ -228,19 +362,17 @@ function markDirty(origin) {
   const result = workbench.querySelector(".result");
   if (result) {
     result.className = "result";
-    result.textContent = "Изменения еще не проверены.";
+    result.textContent = "Есть изменения. Нажмите «Проверить», чтобы обновить статусы.";
   }
 }
 
 function derivationGuide(lines, report) {
-  const focus = buildFocus(lines, report);
   return el("aside", { className: "derivation-card" }, [
     el("div", { className: "derivation-head" }, [
       el("div", {}, [
         el("div", { className: "section-label" }, "Схема вывода"),
-        el("p", {}, "Каждая строка показана как применение правила: посылки сверху, черта вывода, результат снизу.")
-      ]),
-      focus ? el("div", { className: `next-step ${focus.kind}` }, focus.text) : null
+        el("p", {}, "Ниже каждая строка показана как маленькое правило вывода: посылки сверху, заключение снизу.")
+      ])
     ]),
     el("div", { className: "derivation-list" }, lines.map((line, index) => inferenceBlock(line, index, lines, report?.results?.[index])))
   ]);
@@ -253,14 +385,14 @@ function inferenceBlock(line, index, lines, result) {
   const premiseNodes = refs.length
     ? refs.map((ref) => premiseChip(ref, lines[ref - 1]))
     : [el("div", { className: "premise-chip muted" }, [
-      el("strong", {}, "схема"),
+      el("strong", {}, "0"),
       el("span", {}, axiomText(line.rule))
     ])];
 
   return el("div", { className: `inference-block ${state}` }, [
     el("div", { className: "inference-index" }, [
       el("strong", {}, String(index + 1)),
-      el("span", {}, result ? result.message : "ожидает проверки")
+      el("span", {}, result ? (result.ok ? "корректно" : "есть ошибка") : "ожидает проверки")
     ]),
     el("div", { className: "inference-body" }, [
       el("div", { className: "premise-row" }, premiseNodes),
@@ -286,8 +418,8 @@ function premiseChip(ref, line) {
 
 function axiomText(ruleId) {
   if (ruleId === "tnd") return "A ∨ ¬A";
-  if (ruleId === "ax") return "A ∈ Γ";
-  return "без посылок";
+  if (ruleId === "ax") return "A уже есть среди гипотез";
+  return "без ссылок";
 }
 
 function safeRefs(value) {
@@ -296,25 +428,32 @@ function safeRefs(value) {
   return text.split(/[,\s]+/).filter(Boolean).filter((part) => /^\d+$/.test(part));
 }
 
-function buildFocus(lines, report) {
-  if (!lines.length) {
-    return { kind: "idle", text: "Начните с аксиомы или с правила, которое соответствует форме цели." };
-  }
+function ruleDescription(ruleId) {
+  return Core.RULES[ruleId]?.description || "Выберите правило, которое объясняет эту строку.";
+}
 
-  if (!report) {
-    const last = lines[lines.length - 1];
-    if (!String(last.sequent || "").trim()) {
-      return { kind: "idle", text: "Заполните пустую строку: слева гипотезы Γ, справа цель после ⊢." };
-    }
-    return { kind: "idle", text: "Нажмите «Проверить», чтобы увидеть, какое правило применено корректно." };
-  }
-
-  const badIndex = report.results.findIndex((item) => !item.ok);
-  if (badIndex >= 0) {
-    return { kind: "error", text: `Исправьте строку ${badIndex + 1}: ${report.results[badIndex].message}` };
-  }
-  if (report.solved) {
-    return { kind: "ok", text: "Доказательство завершено: последняя строка совпала с целью." };
-  }
-  return { kind: "idle", text: "Все строки корректны, но последняя секвенция еще не является целью задачи." };
+function shortRuleName(ruleId) {
+  const names = {
+    ax: "аксиома",
+    impI: "ввести →",
+    impE: "убрать →",
+    andI: "ввести ∧",
+    andE1: "левая ∧",
+    andE2: "правая ∧",
+    orI1: "левая ∨",
+    orI2: "правая ∨",
+    orE: "разбор ∨",
+    notI: "ввести ¬",
+    notE: "противоречие",
+    botE: "из ⊥",
+    tnd: "исключенное третье",
+    notNotE: "снять ¬¬",
+    weak: "ослабление",
+    cut: "сечение",
+    forallE: "убрать ∀",
+    forallI: "ввести ∀",
+    existsI: "ввести ∃",
+    existsE: "убрать ∃"
+  };
+  return names[ruleId] || ruleId;
 }

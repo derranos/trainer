@@ -213,13 +213,34 @@ function normalizeExercise(exercise) {
       sequent: String(line.sequent || "").trim(),
       rule: String(line.rule || "").trim(),
       refs: String(line.refs || "").trim()
-    })) : []
+    })) : [],
+    learningGoal: String(exercise.learningGoal || "").trim(),
+    tags: Array.isArray(exercise.tags)
+      ? exercise.tags.map((tag) => String(tag || "").trim()).filter(Boolean)
+      : [],
+    hints: Array.isArray(exercise.hints)
+      ? exercise.hints.map((hint) => String(hint || "").trim()).filter(Boolean)
+      : [],
+    authorNotes: String(exercise.authorNotes || "").trim()
   };
 }
 
 function toManifestEntry(exercise, filename) {
-  const { id, title, topic, stage, difficulty, level, source, target, description } = exercise;
-  return { id, title, topic, stage, difficulty, level, source, target, description, path: filename };
+  const { id, title, topic, stage, difficulty, level, source, target, description, learningGoal, tags } = exercise;
+  return {
+    id,
+    title,
+    topic,
+    stage,
+    difficulty,
+    level,
+    source,
+    target,
+    description,
+    learningGoal,
+    tags,
+    path: filename
+  };
 }
 
 function serveStatic(req, res) {
