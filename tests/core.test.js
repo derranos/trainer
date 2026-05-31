@@ -32,6 +32,22 @@ assert.strictEqual(
   "∀x.R(x,x) ⊢ ∃y.R(a,y)"
 );
 
+// Alpha-equivalence: bound variable names shouldn't matter
+assert.strictEqual(
+  core.sameFormula(core.parseFormula("forall x.P(x)"), core.parseFormula("forall y.P(y)")),
+  true
+);
+
+// existsE simple sanity check: branch with instance A[a/x]
+okProof(
+  [
+    { sequent: "exists x.P(x) |- exists x.P(x)", rule: "ax", refs: "" },
+    { sequent: "exists x.P(x), P(a) |- exists x.P(x)", rule: "ax", refs: "" },
+    { sequent: "exists x.P(x) |- exists x.P(x)", rule: "existsE", refs: "1, 2" }
+  ],
+  "exists x.P(x) |- exists x.P(x)"
+);
+
 okProof(
   [
     { sequent: "p |- p", rule: "ax", refs: "" },

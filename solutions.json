@@ -1,0 +1,1905 @@
+{
+  "title": "??????? ???? ????? ?????????",
+  "encoding": "UTF-8",
+  "generated_from": "data/exercises/*.json",
+  "generated_at": "2026-05-28T16:48:35.295Z",
+  "input_format": {
+    "sequent": "????? ??????? ASCII: |- ?????? ?, -> ?????? ?, ~ ?????? ?, bot ?????? ?.",
+    "rule": "? ?????????? ??????? ?????????? ?? ??????; ? JSON ?????? ?????????? id ? ??????? ?????.",
+    "refs": "?????? ?????????? ????? ????? ???????. ???? refs_display = ?????, ???? ?????? ?????? ??????."
+  },
+  "exercises": [
+    {
+      "level": 1,
+      "id": "lmin-6-1",
+      "title": "Упр. 6.1",
+      "topic": "Lmin",
+      "stage": "2. Минимальная логика",
+      "difficulty": "Простая",
+      "target": "|- p -> p",
+      "target_pretty": "⊢ p → p",
+      "description": "Базовое введение импликации: доказать тождественную импликацию.",
+      "verification": {
+        "solved": true,
+        "valid_count": 2,
+        "total_count": 2
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "p |- p",
+          "sequent_pretty": "p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "|- p -> p",
+          "sequent_pretty": "⊢ p → p",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "1",
+          "refs_display": "1"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "id": "lmin-6-2",
+      "title": "Упр. 6.2",
+      "topic": "Lmin",
+      "stage": "2. Минимальная логика",
+      "difficulty": "Простая",
+      "target": "|- (p -> p) -> (p -> p)",
+      "target_pretty": "⊢ p → p → p → p",
+      "description": "То же рассуждение, но теперь нужно снять внешнюю гипотезу-импликацию.",
+      "verification": {
+        "solved": true,
+        "valid_count": 3,
+        "total_count": 3
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "p -> p, p |- p",
+          "sequent_pretty": "p → p, p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "p -> p |- p -> p",
+          "sequent_pretty": "p → p ⊢ p → p",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "1",
+          "refs_display": "1"
+        },
+        {
+          "step": 3,
+          "sequent": "|- (p -> p) -> (p -> p)",
+          "sequent_pretty": "⊢ p → p → p → p",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "2",
+          "refs_display": "2"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "id": "lmin-6-5",
+      "title": "Упр. 6.5",
+      "topic": "Lmin",
+      "stage": "2. Минимальная логика",
+      "difficulty": "Простая",
+      "target": "p -> r |- p -> q -> r",
+      "target_pretty": "p → r ⊢ p → q → r",
+      "description": "Показать, что лишний аргумент q можно игнорировать, если r уже следует из p.",
+      "verification": {
+        "solved": true,
+        "valid_count": 5,
+        "total_count": 5
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "p -> r, p, q |- p -> r",
+          "sequent_pretty": "p → r, p, q ⊢ p → r",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "p -> r, p, q |- p",
+          "sequent_pretty": "p → r, p, q ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 3,
+          "sequent": "p -> r, p, q |- r",
+          "sequent_pretty": "p → r, p, q ⊢ r",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "1, 2",
+          "refs_display": "1, 2"
+        },
+        {
+          "step": 4,
+          "sequent": "p -> r, p |- q -> r",
+          "sequent_pretty": "p → r, p ⊢ q → r",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "3",
+          "refs_display": "3"
+        },
+        {
+          "step": 5,
+          "sequent": "p -> r |- p -> q -> r",
+          "sequent_pretty": "p → r ⊢ p → q → r",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "4",
+          "refs_display": "4"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "id": "lmin-6-4",
+      "title": "Упр. 6.4",
+      "topic": "Lmin",
+      "stage": "2. Минимальная логика",
+      "difficulty": "Средняя",
+      "target": "p -> q -> r |- q -> p -> r",
+      "target_pretty": "p → q → r ⊢ q → p → r",
+      "description": "Перестановка аргументов: из функции, принимающей p затем q, получить функцию, принимающую q затем p.",
+      "verification": {
+        "solved": true,
+        "valid_count": 7,
+        "total_count": 7
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "p -> q -> r, q, p |- p -> q -> r",
+          "sequent_pretty": "p → q → r, q, p ⊢ p → q → r",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "p -> q -> r, q, p |- p",
+          "sequent_pretty": "p → q → r, q, p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 3,
+          "sequent": "p -> q -> r, q, p |- q -> r",
+          "sequent_pretty": "p → q → r, q, p ⊢ q → r",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "1, 2",
+          "refs_display": "1, 2"
+        },
+        {
+          "step": 4,
+          "sequent": "p -> q -> r, q, p |- q",
+          "sequent_pretty": "p → q → r, q, p ⊢ q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 5,
+          "sequent": "p -> q -> r, q, p |- r",
+          "sequent_pretty": "p → q → r, q, p ⊢ r",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "3, 4",
+          "refs_display": "3, 4"
+        },
+        {
+          "step": 6,
+          "sequent": "p -> q -> r, q |- p -> r",
+          "sequent_pretty": "p → q → r, q ⊢ p → r",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "5",
+          "refs_display": "5"
+        },
+        {
+          "step": 7,
+          "sequent": "p -> q -> r |- q -> p -> r",
+          "sequent_pretty": "p → q → r ⊢ q → p → r",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "6",
+          "refs_display": "6"
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "id": "lmin-6-6",
+      "title": "Упр. 6.6",
+      "topic": "Lmin",
+      "stage": "2. Минимальная логика",
+      "difficulty": "Средняя",
+      "target": "p -> p -> q |- p -> q",
+      "target_pretty": "p → p → q ⊢ p → q",
+      "description": "Одна и та же гипотеза p используется дважды: это хороший переход к сокращению.",
+      "verification": {
+        "solved": true,
+        "valid_count": 6,
+        "total_count": 6
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "p -> p -> q, p |- p -> p -> q",
+          "sequent_pretty": "p → p → q, p ⊢ p → p → q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "p -> p -> q, p |- p",
+          "sequent_pretty": "p → p → q, p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 3,
+          "sequent": "p -> p -> q, p |- p -> q",
+          "sequent_pretty": "p → p → q, p ⊢ p → q",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "1, 2",
+          "refs_display": "1, 2"
+        },
+        {
+          "step": 4,
+          "sequent": "p -> p -> q, p |- p",
+          "sequent_pretty": "p → p → q, p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 5,
+          "sequent": "p -> p -> q, p |- q",
+          "sequent_pretty": "p → p → q, p ⊢ q",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "3, 4",
+          "refs_display": "3, 4"
+        },
+        {
+          "step": 6,
+          "sequent": "p -> p -> q |- p -> q",
+          "sequent_pretty": "p → p → q ⊢ p → q",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "5",
+          "refs_display": "5"
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "id": "lmin-6-3",
+      "title": "Упр. 6.3",
+      "topic": "Lmin",
+      "stage": "2. Минимальная логика",
+      "difficulty": "Сложная",
+      "target": "|- (p -> q) -> (q -> r) -> p -> r",
+      "target_pretty": "⊢ p → q → q → r → p → r",
+      "description": "Композиция импликаций. Нужно дважды применить удаление импликации, а затем трижды снять гипотезы.",
+      "verification": {
+        "solved": true,
+        "valid_count": 8,
+        "total_count": 8
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "p -> q, q -> r, p |- p -> q",
+          "sequent_pretty": "p → q, q → r, p ⊢ p → q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "p -> q, q -> r, p |- p",
+          "sequent_pretty": "p → q, q → r, p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 3,
+          "sequent": "p -> q, q -> r, p |- q",
+          "sequent_pretty": "p → q, q → r, p ⊢ q",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "1, 2",
+          "refs_display": "1, 2"
+        },
+        {
+          "step": 4,
+          "sequent": "p -> q, q -> r, p |- q -> r",
+          "sequent_pretty": "p → q, q → r, p ⊢ q → r",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 5,
+          "sequent": "p -> q, q -> r, p |- r",
+          "sequent_pretty": "p → q, q → r, p ⊢ r",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "4, 3",
+          "refs_display": "4, 3"
+        },
+        {
+          "step": 6,
+          "sequent": "p -> q, q -> r |- p -> r",
+          "sequent_pretty": "p → q, q → r ⊢ p → r",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "5",
+          "refs_display": "5"
+        },
+        {
+          "step": 7,
+          "sequent": "p -> q |- (q -> r) -> p -> r",
+          "sequent_pretty": "p → q ⊢ q → r → p → r",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "6",
+          "refs_display": "6"
+        },
+        {
+          "step": 8,
+          "sequent": "|- (p -> q) -> (q -> r) -> p -> r",
+          "sequent_pretty": "⊢ p → q → q → r → p → r",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "7",
+          "refs_display": "7"
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "id": "lmin-6-7",
+      "title": "Упр. 6.7",
+      "topic": "Lmin",
+      "stage": "2. Минимальная логика",
+      "difficulty": "Сложная",
+      "target": "p -> q, p -> r, q -> r -> t |- p -> t",
+      "target_pretty": "p → q, p → r, q → r → t ⊢ p → t",
+      "description": "Собрать цепочку из трех импликаций и получить t после предположения p.",
+      "verification": {
+        "solved": true,
+        "valid_count": 9,
+        "total_count": 9
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "p -> q, p -> r, q -> r -> t, p |- p -> q",
+          "sequent_pretty": "p → q, p → r, q → r → t, p ⊢ p → q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "p -> q, p -> r, q -> r -> t, p |- p",
+          "sequent_pretty": "p → q, p → r, q → r → t, p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 3,
+          "sequent": "p -> q, p -> r, q -> r -> t, p |- q",
+          "sequent_pretty": "p → q, p → r, q → r → t, p ⊢ q",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "1, 2",
+          "refs_display": "1, 2"
+        },
+        {
+          "step": 4,
+          "sequent": "p -> q, p -> r, q -> r -> t, p |- p -> r",
+          "sequent_pretty": "p → q, p → r, q → r → t, p ⊢ p → r",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 5,
+          "sequent": "p -> q, p -> r, q -> r -> t, p |- r",
+          "sequent_pretty": "p → q, p → r, q → r → t, p ⊢ r",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "4, 2",
+          "refs_display": "4, 2"
+        },
+        {
+          "step": 6,
+          "sequent": "p -> q, p -> r, q -> r -> t, p |- q -> r -> t",
+          "sequent_pretty": "p → q, p → r, q → r → t, p ⊢ q → r → t",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 7,
+          "sequent": "p -> q, p -> r, q -> r -> t, p |- r -> t",
+          "sequent_pretty": "p → q, p → r, q → r → t, p ⊢ r → t",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "6, 3",
+          "refs_display": "6, 3"
+        },
+        {
+          "step": 8,
+          "sequent": "p -> q, p -> r, q -> r -> t, p |- t",
+          "sequent_pretty": "p → q, p → r, q → r → t, p ⊢ t",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "7, 5",
+          "refs_display": "7, 5"
+        },
+        {
+          "step": 9,
+          "sequent": "p -> q, p -> r, q -> r -> t |- p -> t",
+          "sequent_pretty": "p → q, p → r, q → r → t ⊢ p → t",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "8",
+          "refs_display": "8"
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "id": "struct-weak-1",
+      "title": "Упр. 7.3",
+      "topic": "Структурные правила",
+      "stage": "3. Структурные правила",
+      "difficulty": "Средняя",
+      "target": "p |- q -> p",
+      "target_pretty": "p ⊢ q → p",
+      "description": "Явно использовать утончение: добавить лишнюю гипотезу q, а затем снять ее введением импликации.",
+      "verification": {
+        "solved": true,
+        "valid_count": 3,
+        "total_count": 3
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "p |- p",
+          "sequent_pretty": "p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "p, q |- p",
+          "sequent_pretty": "p, q ⊢ p",
+          "rule": "weak",
+          "rule_label": "weak",
+          "refs": "1",
+          "refs_display": "1"
+        },
+        {
+          "step": 3,
+          "sequent": "p |- q -> p",
+          "sequent_pretty": "p ⊢ q → p",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "2",
+          "refs_display": "2"
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "id": "struct-cut-1",
+      "title": "Упр. 7.1",
+      "topic": "Структурные правила",
+      "stage": "3. Структурные правила",
+      "difficulty": "Сложная",
+      "target": "p, p -> q, q -> r |- r",
+      "target_pretty": "p, p → q, q → r ⊢ r",
+      "description": "Тренировочный вывод с правилом сечения: получить q, затем использовать ветвь Γ, q ⊢ r.",
+      "verification": {
+        "solved": true,
+        "valid_count": 7,
+        "total_count": 7
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "p, p -> q, q -> r |- p -> q",
+          "sequent_pretty": "p, p → q, q → r ⊢ p → q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "p, p -> q, q -> r |- p",
+          "sequent_pretty": "p, p → q, q → r ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 3,
+          "sequent": "p, p -> q, q -> r |- q",
+          "sequent_pretty": "p, p → q, q → r ⊢ q",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "1, 2",
+          "refs_display": "1, 2"
+        },
+        {
+          "step": 4,
+          "sequent": "p, p -> q, q -> r, q |- q -> r",
+          "sequent_pretty": "p, p → q, q → r, q ⊢ q → r",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 5,
+          "sequent": "p, p -> q, q -> r, q |- q",
+          "sequent_pretty": "p, p → q, q → r, q ⊢ q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 6,
+          "sequent": "p, p -> q, q -> r, q |- r",
+          "sequent_pretty": "p, p → q, q → r, q ⊢ r",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "4, 5",
+          "refs_display": "4, 5"
+        },
+        {
+          "step": 7,
+          "sequent": "p, p -> q, q -> r |- r",
+          "sequent_pretty": "p, p → q, q → r ⊢ r",
+          "rule": "cut",
+          "rule_label": "cut",
+          "refs": "3, 6",
+          "refs_display": "3, 6"
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "id": "intuition-8-1",
+      "title": "Упр. 8.1",
+      "topic": "Интуиционистская логика",
+      "stage": "4. Интуиционистская логика",
+      "difficulty": "Сложная",
+      "target": "~p ^ ~q |- ~(p v q)",
+      "target_pretty": "¬p ∧ ¬q ⊢ ¬(p ∨ q)",
+      "description": "Из отрицаний p и q вывести отрицание дизъюнкции через разбор случаев.",
+      "verification": {
+        "solved": true,
+        "valid_count": 11,
+        "total_count": 11
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "~p ^ ~q, p v q |- p v q",
+          "sequent_pretty": "¬p ∧ ¬q, p ∨ q ⊢ p ∨ q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "~p ^ ~q, p v q, p |- ~p ^ ~q",
+          "sequent_pretty": "¬p ∧ ¬q, p ∨ q, p ⊢ ¬p ∧ ¬q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 3,
+          "sequent": "~p ^ ~q, p v q, p |- ~p",
+          "sequent_pretty": "¬p ∧ ¬q, p ∨ q, p ⊢ ¬p",
+          "rule": "andE1",
+          "rule_label": "E∧¹",
+          "refs": "2",
+          "refs_display": "2"
+        },
+        {
+          "step": 4,
+          "sequent": "~p ^ ~q, p v q, p |- p",
+          "sequent_pretty": "¬p ∧ ¬q, p ∨ q, p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 5,
+          "sequent": "~p ^ ~q, p v q, p |- bot",
+          "sequent_pretty": "¬p ∧ ¬q, p ∨ q, p ⊢ ⊥",
+          "rule": "notE",
+          "rule_label": "E¬",
+          "refs": "3, 4",
+          "refs_display": "3, 4"
+        },
+        {
+          "step": 6,
+          "sequent": "~p ^ ~q, p v q, q |- ~p ^ ~q",
+          "sequent_pretty": "¬p ∧ ¬q, p ∨ q, q ⊢ ¬p ∧ ¬q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 7,
+          "sequent": "~p ^ ~q, p v q, q |- ~q",
+          "sequent_pretty": "¬p ∧ ¬q, p ∨ q, q ⊢ ¬q",
+          "rule": "andE2",
+          "rule_label": "E∧²",
+          "refs": "6",
+          "refs_display": "6"
+        },
+        {
+          "step": 8,
+          "sequent": "~p ^ ~q, p v q, q |- q",
+          "sequent_pretty": "¬p ∧ ¬q, p ∨ q, q ⊢ q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 9,
+          "sequent": "~p ^ ~q, p v q, q |- bot",
+          "sequent_pretty": "¬p ∧ ¬q, p ∨ q, q ⊢ ⊥",
+          "rule": "notE",
+          "rule_label": "E¬",
+          "refs": "7, 8",
+          "refs_display": "7, 8"
+        },
+        {
+          "step": 10,
+          "sequent": "~p ^ ~q, p v q |- bot",
+          "sequent_pretty": "¬p ∧ ¬q, p ∨ q ⊢ ⊥",
+          "rule": "orE",
+          "rule_label": "E∨",
+          "refs": "1, 5, 9",
+          "refs_display": "1, 5, 9"
+        },
+        {
+          "step": 11,
+          "sequent": "~p ^ ~q |- ~(p v q)",
+          "sequent_pretty": "¬p ∧ ¬q ⊢ ¬(p ∨ q)",
+          "rule": "notI",
+          "rule_label": "I¬",
+          "refs": "10",
+          "refs_display": "10"
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "id": "intuition-8-2",
+      "title": "Упр. 8.2",
+      "topic": "Интуиционистская логика",
+      "stage": "4. Интуиционистская логика",
+      "difficulty": "Сложная",
+      "target": "~p v ~q |- ~(p ^ q)",
+      "target_pretty": "¬p ∨ ¬q ⊢ ¬(p ∧ q)",
+      "description": "Доказать отрицание конъюнкции из дизъюнкции отрицаний.",
+      "verification": {
+        "solved": true,
+        "valid_count": 11,
+        "total_count": 11
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "~p v ~q, p ^ q |- ~p v ~q",
+          "sequent_pretty": "¬p ∨ ¬q, p ∧ q ⊢ ¬p ∨ ¬q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "~p v ~q, p ^ q, ~p |- p ^ q",
+          "sequent_pretty": "¬p ∨ ¬q, p ∧ q, ¬p ⊢ p ∧ q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 3,
+          "sequent": "~p v ~q, p ^ q, ~p |- p",
+          "sequent_pretty": "¬p ∨ ¬q, p ∧ q, ¬p ⊢ p",
+          "rule": "andE1",
+          "rule_label": "E∧¹",
+          "refs": "2",
+          "refs_display": "2"
+        },
+        {
+          "step": 4,
+          "sequent": "~p v ~q, p ^ q, ~p |- ~p",
+          "sequent_pretty": "¬p ∨ ¬q, p ∧ q, ¬p ⊢ ¬p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 5,
+          "sequent": "~p v ~q, p ^ q, ~p |- bot",
+          "sequent_pretty": "¬p ∨ ¬q, p ∧ q, ¬p ⊢ ⊥",
+          "rule": "notE",
+          "rule_label": "E¬",
+          "refs": "3, 4",
+          "refs_display": "3, 4"
+        },
+        {
+          "step": 6,
+          "sequent": "~p v ~q, p ^ q, ~q |- p ^ q",
+          "sequent_pretty": "¬p ∨ ¬q, p ∧ q, ¬q ⊢ p ∧ q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 7,
+          "sequent": "~p v ~q, p ^ q, ~q |- q",
+          "sequent_pretty": "¬p ∨ ¬q, p ∧ q, ¬q ⊢ q",
+          "rule": "andE2",
+          "rule_label": "E∧²",
+          "refs": "6",
+          "refs_display": "6"
+        },
+        {
+          "step": 8,
+          "sequent": "~p v ~q, p ^ q, ~q |- ~q",
+          "sequent_pretty": "¬p ∨ ¬q, p ∧ q, ¬q ⊢ ¬q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 9,
+          "sequent": "~p v ~q, p ^ q, ~q |- bot",
+          "sequent_pretty": "¬p ∨ ¬q, p ∧ q, ¬q ⊢ ⊥",
+          "rule": "notE",
+          "rule_label": "E¬",
+          "refs": "7, 8",
+          "refs_display": "7, 8"
+        },
+        {
+          "step": 10,
+          "sequent": "~p v ~q, p ^ q |- bot",
+          "sequent_pretty": "¬p ∨ ¬q, p ∧ q ⊢ ⊥",
+          "rule": "orE",
+          "rule_label": "E∨",
+          "refs": "1, 5, 9",
+          "refs_display": "1, 5, 9"
+        },
+        {
+          "step": 11,
+          "sequent": "~p v ~q |- ~(p ^ q)",
+          "sequent_pretty": "¬p ∨ ¬q ⊢ ¬(p ∧ q)",
+          "rule": "notI",
+          "rule_label": "I¬",
+          "refs": "10",
+          "refs_display": "10"
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "id": "intuition-8-3",
+      "title": "Упр. 8.3",
+      "topic": "Интуиционистская логика",
+      "stage": "4. Интуиционистская логика",
+      "difficulty": "Очень сложная",
+      "target": "~p v q |- p -> q",
+      "target_pretty": "¬p ∨ q ⊢ p → q",
+      "description": "В левой ветви получить q из противоречия, в правой взять q как гипотезу.",
+      "verification": {
+        "solved": true,
+        "valid_count": 8,
+        "total_count": 8
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "~p v q, p |- ~p v q",
+          "sequent_pretty": "¬p ∨ q, p ⊢ ¬p ∨ q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "~p v q, p, ~p |- p",
+          "sequent_pretty": "¬p ∨ q, p, ¬p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 3,
+          "sequent": "~p v q, p, ~p |- ~p",
+          "sequent_pretty": "¬p ∨ q, p, ¬p ⊢ ¬p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 4,
+          "sequent": "~p v q, p, ~p |- bot",
+          "sequent_pretty": "¬p ∨ q, p, ¬p ⊢ ⊥",
+          "rule": "notE",
+          "rule_label": "E¬",
+          "refs": "2, 3",
+          "refs_display": "2, 3"
+        },
+        {
+          "step": 5,
+          "sequent": "~p v q, p, ~p |- q",
+          "sequent_pretty": "¬p ∨ q, p, ¬p ⊢ q",
+          "rule": "botE",
+          "rule_label": "E⊥",
+          "refs": "4",
+          "refs_display": "4"
+        },
+        {
+          "step": 6,
+          "sequent": "~p v q, p, q |- q",
+          "sequent_pretty": "¬p ∨ q, p, q ⊢ q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 7,
+          "sequent": "~p v q, p |- q",
+          "sequent_pretty": "¬p ∨ q, p ⊢ q",
+          "rule": "orE",
+          "rule_label": "E∨",
+          "refs": "1, 5, 6",
+          "refs_display": "1, 5, 6"
+        },
+        {
+          "step": 8,
+          "sequent": "~p v q |- p -> q",
+          "sequent_pretty": "¬p ∨ q ⊢ p → q",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "7",
+          "refs_display": "7"
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "id": "classic-9-1",
+      "title": "Упр. 9.1",
+      "topic": "Классическая логика",
+      "stage": "5. Классическая логика",
+      "difficulty": "Очень сложная",
+      "target": "p -> q |- ~p v q",
+      "target_pretty": "p → q ⊢ ¬p ∨ q",
+      "description": "Классический вывод через разбор случаев по p ∨ ¬p.",
+      "verification": {
+        "solved": true,
+        "valid_count": 8,
+        "total_count": 8
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "p -> q |- p v ~p",
+          "sequent_pretty": "p → q ⊢ p ∨ ¬p",
+          "rule": "tnd",
+          "rule_label": "TND",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "p -> q, p |- p -> q",
+          "sequent_pretty": "p → q, p ⊢ p → q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 3,
+          "sequent": "p -> q, p |- p",
+          "sequent_pretty": "p → q, p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 4,
+          "sequent": "p -> q, p |- q",
+          "sequent_pretty": "p → q, p ⊢ q",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "2, 3",
+          "refs_display": "2, 3"
+        },
+        {
+          "step": 5,
+          "sequent": "p -> q, p |- ~p v q",
+          "sequent_pretty": "p → q, p ⊢ ¬p ∨ q",
+          "rule": "orI2",
+          "rule_label": "I∨²",
+          "refs": "4",
+          "refs_display": "4"
+        },
+        {
+          "step": 6,
+          "sequent": "p -> q, ~p |- ~p",
+          "sequent_pretty": "p → q, ¬p ⊢ ¬p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 7,
+          "sequent": "p -> q, ~p |- ~p v q",
+          "sequent_pretty": "p → q, ¬p ⊢ ¬p ∨ q",
+          "rule": "orI1",
+          "rule_label": "I∨¹",
+          "refs": "6",
+          "refs_display": "6"
+        },
+        {
+          "step": 8,
+          "sequent": "p -> q |- ~p v q",
+          "sequent_pretty": "p → q ⊢ ¬p ∨ q",
+          "rule": "orE",
+          "rule_label": "E∨",
+          "refs": "1, 5, 7",
+          "refs_display": "1, 5, 7"
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "id": "classic-9-2",
+      "title": "Упр. 9.2",
+      "topic": "Классическая логика",
+      "stage": "5. Классическая логика",
+      "difficulty": "Очень сложная",
+      "target": "|- ((p -> q) -> p) -> p",
+      "target_pretty": "⊢ p → q → p → p",
+      "description": "Формула Пирса: один из самых трудных выводов раздела, требует классического разветвления.",
+      "verification": {
+        "solved": true,
+        "valid_count": 11,
+        "total_count": 11
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "(p -> q) -> p |- p v ~p",
+          "sequent_pretty": "p → q → p ⊢ p ∨ ¬p",
+          "rule": "tnd",
+          "rule_label": "TND",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "(p -> q) -> p, p |- p",
+          "sequent_pretty": "p → q → p, p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 3,
+          "sequent": "(p -> q) -> p, ~p, p |- p",
+          "sequent_pretty": "p → q → p, ¬p, p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 4,
+          "sequent": "(p -> q) -> p, ~p, p |- ~p",
+          "sequent_pretty": "p → q → p, ¬p, p ⊢ ¬p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 5,
+          "sequent": "(p -> q) -> p, ~p, p |- bot",
+          "sequent_pretty": "p → q → p, ¬p, p ⊢ ⊥",
+          "rule": "notE",
+          "rule_label": "E¬",
+          "refs": "3, 4",
+          "refs_display": "3, 4"
+        },
+        {
+          "step": 6,
+          "sequent": "(p -> q) -> p, ~p, p |- q",
+          "sequent_pretty": "p → q → p, ¬p, p ⊢ q",
+          "rule": "botE",
+          "rule_label": "E⊥",
+          "refs": "5",
+          "refs_display": "5"
+        },
+        {
+          "step": 7,
+          "sequent": "(p -> q) -> p, ~p |- p -> q",
+          "sequent_pretty": "p → q → p, ¬p ⊢ p → q",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "6",
+          "refs_display": "6"
+        },
+        {
+          "step": 8,
+          "sequent": "(p -> q) -> p, ~p |- (p -> q) -> p",
+          "sequent_pretty": "p → q → p, ¬p ⊢ p → q → p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 9,
+          "sequent": "(p -> q) -> p, ~p |- p",
+          "sequent_pretty": "p → q → p, ¬p ⊢ p",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "8, 7",
+          "refs_display": "8, 7"
+        },
+        {
+          "step": 10,
+          "sequent": "(p -> q) -> p |- p",
+          "sequent_pretty": "p → q → p ⊢ p",
+          "rule": "orE",
+          "rule_label": "E∨",
+          "refs": "1, 2, 9",
+          "refs_display": "1, 2, 9"
+        },
+        {
+          "step": 11,
+          "sequent": "|- ((p -> q) -> p) -> p",
+          "sequent_pretty": "⊢ p → q → p → p",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "10",
+          "refs_display": "10"
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "id": "fol-rel-1",
+      "title": "Практика 10.04.26",
+      "topic": "Исчисление предикатов",
+      "stage": "6. Предикаты и отношения",
+      "difficulty": "Сложная",
+      "target": "forall x.R(x,x) |- forall x.exists y.R(x,y)",
+      "target_pretty": "∀x.R(x,x) ⊢ ∀x.∃y.R(x,y)",
+      "description": "Первый вывод с кванторами: из ∀x.R(x,x) получить ∀x.∃y.R(x,y).",
+      "verification": {
+        "solved": true,
+        "valid_count": 4,
+        "total_count": 4
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "forall x.R(x,x) |- forall x.R(x,x)",
+          "sequent_pretty": "∀x.R(x,x) ⊢ ∀x.R(x,x)",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "forall x.R(x,x) |- R(a,a)",
+          "sequent_pretty": "∀x.R(x,x) ⊢ R(a,a)",
+          "rule": "forallE",
+          "rule_label": "E∀",
+          "refs": "1",
+          "refs_display": "1"
+        },
+        {
+          "step": 3,
+          "sequent": "forall x.R(x,x) |- exists y.R(a,y)",
+          "sequent_pretty": "∀x.R(x,x) ⊢ ∃y.R(a,y)",
+          "rule": "existsI",
+          "rule_label": "I∃",
+          "refs": "2",
+          "refs_display": "2"
+        },
+        {
+          "step": 4,
+          "sequent": "forall x.R(x,x) |- forall x.exists y.R(x,y)",
+          "sequent_pretty": "∀x.R(x,x) ⊢ ∀x.∃y.R(x,y)",
+          "rule": "forallI",
+          "rule_label": "I∀",
+          "refs": "3",
+          "refs_display": "3"
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "id": "fol-rel-2",
+      "title": "Плотность",
+      "topic": "Исчисление предикатов",
+      "stage": "6. Предикаты и отношения",
+      "difficulty": "Очень сложная",
+      "target": "forall x.R(x,x) |- forall x.forall y.(R(x,y) -> exists z.(R(x,z) ^ R(z,y)))",
+      "target_pretty": "∀x.R(x,x) ⊢ ∀x.∀y.(R(x,y) → ∃z.(R(x,z) ∧ R(z,y)))",
+      "description": "Формализовать доказательство плотности через выбор z = x и аккуратное снятие гипотез.",
+      "verification": {
+        "solved": true,
+        "valid_count": 8,
+        "total_count": 8
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "forall x.R(x,x), R(a,b) |- forall x.R(x,x)",
+          "sequent_pretty": "∀x.R(x,x), R(a,b) ⊢ ∀x.R(x,x)",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "forall x.R(x,x), R(a,b) |- R(a,a)",
+          "sequent_pretty": "∀x.R(x,x), R(a,b) ⊢ R(a,a)",
+          "rule": "forallE",
+          "rule_label": "E∀",
+          "refs": "1",
+          "refs_display": "1"
+        },
+        {
+          "step": 3,
+          "sequent": "forall x.R(x,x), R(a,b) |- R(a,b)",
+          "sequent_pretty": "∀x.R(x,x), R(a,b) ⊢ R(a,b)",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 4,
+          "sequent": "forall x.R(x,x), R(a,b) |- R(a,a) ^ R(a,b)",
+          "sequent_pretty": "∀x.R(x,x), R(a,b) ⊢ R(a,a) ∧ R(a,b)",
+          "rule": "andI",
+          "rule_label": "I∧",
+          "refs": "2, 3",
+          "refs_display": "2, 3"
+        },
+        {
+          "step": 5,
+          "sequent": "forall x.R(x,x), R(a,b) |- exists z.(R(a,z) ^ R(z,b))",
+          "sequent_pretty": "∀x.R(x,x), R(a,b) ⊢ ∃z.(R(a,z) ∧ R(z,b))",
+          "rule": "existsI",
+          "rule_label": "I∃",
+          "refs": "4",
+          "refs_display": "4"
+        },
+        {
+          "step": 6,
+          "sequent": "forall x.R(x,x) |- R(a,b) -> exists z.(R(a,z) ^ R(z,b))",
+          "sequent_pretty": "∀x.R(x,x) ⊢ R(a,b) → ∃z.(R(a,z) ∧ R(z,b))",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "5",
+          "refs_display": "5"
+        },
+        {
+          "step": 7,
+          "sequent": "forall x.R(x,x) |- forall y.(R(a,y) -> exists z.(R(a,z) ^ R(z,y)))",
+          "sequent_pretty": "∀x.R(x,x) ⊢ ∀y.(R(a,y) → ∃z.(R(a,z) ∧ R(z,y)))",
+          "rule": "forallI",
+          "rule_label": "I∀",
+          "refs": "6",
+          "refs_display": "6"
+        },
+        {
+          "step": 8,
+          "sequent": "forall x.R(x,x) |- forall x.forall y.(R(x,y) -> exists z.(R(x,z) ^ R(z,y)))",
+          "sequent_pretty": "∀x.R(x,x) ⊢ ∀x.∀y.(R(x,y) → ∃z.(R(x,z) ∧ R(z,y)))",
+          "rule": "forallI",
+          "rule_label": "I∀",
+          "refs": "7",
+          "refs_display": "7"
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "id": "fol-rel-3",
+      "title": "Евклидовость",
+      "topic": "Исчисление предикатов",
+      "stage": "6. Предикаты и отношения",
+      "difficulty": "Очень сложная",
+      "target": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)) |- forall x.forall y.forall z.(R(x,y) ^ R(x,z) -> R(y,z))",
+      "target_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)) ⊢ ∀x.∀y.∀z.(R(x,y) ∧ R(x,z) → R(y,z))",
+      "description": "Самая сложная предикатная задача текущего набора: нужно совместить симметрию, транзитивность и три введения ∀.",
+      "verification": {
+        "solved": true,
+        "valid_count": 17,
+        "total_count": 17
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(a,b) ^ R(a,c)",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ R(a,b) ∧ R(a,c)",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(a,b)",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ R(a,b)",
+          "rule": "andE1",
+          "rule_label": "E∧¹",
+          "refs": "1",
+          "refs_display": "1"
+        },
+        {
+          "step": 3,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(a,c)",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ R(a,c)",
+          "rule": "andE2",
+          "rule_label": "E∧²",
+          "refs": "1",
+          "refs_display": "1"
+        },
+        {
+          "step": 4,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- forall x.forall y.(R(x,y) -> R(y,x))",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ ∀x.∀y.(R(x,y) → R(y,x))",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 5,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- forall y.(R(a,y) -> R(y,a))",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ ∀y.(R(a,y) → R(y,a))",
+          "rule": "forallE",
+          "rule_label": "E∀",
+          "refs": "4",
+          "refs_display": "4"
+        },
+        {
+          "step": 6,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(a,b) -> R(b,a)",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ R(a,b) → R(b,a)",
+          "rule": "forallE",
+          "rule_label": "E∀",
+          "refs": "5",
+          "refs_display": "5"
+        },
+        {
+          "step": 7,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(b,a)",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ R(b,a)",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "6, 2",
+          "refs_display": "6, 2"
+        },
+        {
+          "step": 8,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z))",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z))",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 9,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- forall y.forall z.(R(b,y) ^ R(y,z) -> R(b,z))",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ ∀y.∀z.(R(b,y) ∧ R(y,z) → R(b,z))",
+          "rule": "forallE",
+          "rule_label": "E∀",
+          "refs": "8",
+          "refs_display": "8"
+        },
+        {
+          "step": 10,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- forall z.(R(b,a) ^ R(a,z) -> R(b,z))",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ ∀z.(R(b,a) ∧ R(a,z) → R(b,z))",
+          "rule": "forallE",
+          "rule_label": "E∀",
+          "refs": "9",
+          "refs_display": "9"
+        },
+        {
+          "step": 11,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(b,a) ^ R(a,c) -> R(b,c)",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ R(b,a) ∧ R(a,c) → R(b,c)",
+          "rule": "forallE",
+          "rule_label": "E∀",
+          "refs": "10",
+          "refs_display": "10"
+        },
+        {
+          "step": 12,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(b,a) ^ R(a,c)",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ R(b,a) ∧ R(a,c)",
+          "rule": "andI",
+          "rule_label": "I∧",
+          "refs": "7, 3",
+          "refs_display": "7, 3"
+        },
+        {
+          "step": 13,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)), R(a,b) ^ R(a,c) |- R(b,c)",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)), R(a,b) ∧ R(a,c) ⊢ R(b,c)",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "11, 12",
+          "refs_display": "11, 12"
+        },
+        {
+          "step": 14,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)) |- R(a,b) ^ R(a,c) -> R(b,c)",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)) ⊢ R(a,b) ∧ R(a,c) → R(b,c)",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "13",
+          "refs_display": "13"
+        },
+        {
+          "step": 15,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)) |- forall z.(R(a,b) ^ R(a,z) -> R(b,z))",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)) ⊢ ∀z.(R(a,b) ∧ R(a,z) → R(b,z))",
+          "rule": "forallI",
+          "rule_label": "I∀",
+          "refs": "14",
+          "refs_display": "14"
+        },
+        {
+          "step": 16,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)) |- forall y.forall z.(R(a,y) ^ R(a,z) -> R(y,z))",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)) ⊢ ∀y.∀z.(R(a,y) ∧ R(a,z) → R(y,z))",
+          "rule": "forallI",
+          "rule_label": "I∀",
+          "refs": "15",
+          "refs_display": "15"
+        },
+        {
+          "step": 17,
+          "sequent": "forall x.forall y.(R(x,y) -> R(y,x)), forall x.forall y.forall z.(R(x,y) ^ R(y,z) -> R(x,z)) |- forall x.forall y.forall z.(R(x,y) ^ R(x,z) -> R(y,z))",
+          "sequent_pretty": "∀x.∀y.(R(x,y) → R(y,x)), ∀x.∀y.∀z.(R(x,y) ∧ R(y,z) → R(x,z)) ⊢ ∀x.∀y.∀z.(R(x,y) ∧ R(x,z) → R(y,z))",
+          "rule": "forallI",
+          "rule_label": "I∀",
+          "refs": "16",
+          "refs_display": "16"
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "id": "schema-1",
+      "title": "Схема 1",
+      "topic": "Схемы доказательств",
+      "stage": "7. Схемы доказательств",
+      "difficulty": "Сложная",
+      "target": "|- ((p -> q) ^ (q -> r)) -> p -> r",
+      "target_pretty": "⊢ (p → q) ∧ (q → r) → p → r",
+      "description": "Похожая на задания с прямоугольниками схема: извлечь две импликации из конъюнкции и построить цепочку p → q → r.",
+      "verification": {
+        "solved": true,
+        "valid_count": 8,
+        "total_count": 8
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "(p -> q) ^ (q -> r), p |- (p -> q) ^ (q -> r)",
+          "sequent_pretty": "(p → q) ∧ (q → r), p ⊢ (p → q) ∧ (q → r)",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "(p -> q) ^ (q -> r), p |- p -> q",
+          "sequent_pretty": "(p → q) ∧ (q → r), p ⊢ p → q",
+          "rule": "andE1",
+          "rule_label": "E∧¹",
+          "refs": "1",
+          "refs_display": "1"
+        },
+        {
+          "step": 3,
+          "sequent": "(p -> q) ^ (q -> r), p |- q -> r",
+          "sequent_pretty": "(p → q) ∧ (q → r), p ⊢ q → r",
+          "rule": "andE2",
+          "rule_label": "E∧²",
+          "refs": "1",
+          "refs_display": "1"
+        },
+        {
+          "step": 4,
+          "sequent": "(p -> q) ^ (q -> r), p |- p",
+          "sequent_pretty": "(p → q) ∧ (q → r), p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 5,
+          "sequent": "(p -> q) ^ (q -> r), p |- q",
+          "sequent_pretty": "(p → q) ∧ (q → r), p ⊢ q",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "2, 4",
+          "refs_display": "2, 4"
+        },
+        {
+          "step": 6,
+          "sequent": "(p -> q) ^ (q -> r), p |- r",
+          "sequent_pretty": "(p → q) ∧ (q → r), p ⊢ r",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "3, 5",
+          "refs_display": "3, 5"
+        },
+        {
+          "step": 7,
+          "sequent": "(p -> q) ^ (q -> r) |- p -> r",
+          "sequent_pretty": "(p → q) ∧ (q → r) ⊢ p → r",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "6",
+          "refs_display": "6"
+        },
+        {
+          "step": 8,
+          "sequent": "|- ((p -> q) ^ (q -> r)) -> p -> r",
+          "sequent_pretty": "⊢ (p → q) ∧ (q → r) → p → r",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "7",
+          "refs_display": "7"
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "id": "schema-2",
+      "title": "Схема 2",
+      "topic": "Схемы доказательств",
+      "stage": "7. Схемы доказательств",
+      "difficulty": "Очень сложная",
+      "target": "|- ((p v q) ^ ~p) -> q",
+      "target_pretty": "⊢ (p ∨ q) ∧ ¬p → q",
+      "description": "Заполнить ход рассуждения: из p ∨ q и ¬p получить q через разбор случаев и вывод из противоречия.",
+      "verification": {
+        "solved": true,
+        "valid_count": 10,
+        "total_count": 10
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "(p v q) ^ ~p |- (p v q) ^ ~p",
+          "sequent_pretty": "(p ∨ q) ∧ ¬p ⊢ (p ∨ q) ∧ ¬p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "(p v q) ^ ~p |- p v q",
+          "sequent_pretty": "(p ∨ q) ∧ ¬p ⊢ p ∨ q",
+          "rule": "andE1",
+          "rule_label": "E∧¹",
+          "refs": "1",
+          "refs_display": "1"
+        },
+        {
+          "step": 3,
+          "sequent": "(p v q) ^ ~p, p |- (p v q) ^ ~p",
+          "sequent_pretty": "(p ∨ q) ∧ ¬p, p ⊢ (p ∨ q) ∧ ¬p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 4,
+          "sequent": "(p v q) ^ ~p, p |- ~p",
+          "sequent_pretty": "(p ∨ q) ∧ ¬p, p ⊢ ¬p",
+          "rule": "andE2",
+          "rule_label": "E∧²",
+          "refs": "3",
+          "refs_display": "3"
+        },
+        {
+          "step": 5,
+          "sequent": "(p v q) ^ ~p, p |- p",
+          "sequent_pretty": "(p ∨ q) ∧ ¬p, p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 6,
+          "sequent": "(p v q) ^ ~p, p |- bot",
+          "sequent_pretty": "(p ∨ q) ∧ ¬p, p ⊢ ⊥",
+          "rule": "notE",
+          "rule_label": "E¬",
+          "refs": "4, 5",
+          "refs_display": "4, 5"
+        },
+        {
+          "step": 7,
+          "sequent": "(p v q) ^ ~p, p |- q",
+          "sequent_pretty": "(p ∨ q) ∧ ¬p, p ⊢ q",
+          "rule": "botE",
+          "rule_label": "E⊥",
+          "refs": "6",
+          "refs_display": "6"
+        },
+        {
+          "step": 8,
+          "sequent": "(p v q) ^ ~p, q |- q",
+          "sequent_pretty": "(p ∨ q) ∧ ¬p, q ⊢ q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 9,
+          "sequent": "(p v q) ^ ~p |- q",
+          "sequent_pretty": "(p ∨ q) ∧ ¬p ⊢ q",
+          "rule": "orE",
+          "rule_label": "E∨",
+          "refs": "2, 7, 8",
+          "refs_display": "2, 7, 8"
+        },
+        {
+          "step": 10,
+          "sequent": "|- ((p v q) ^ ~p) -> q",
+          "sequent_pretty": "⊢ (p ∨ q) ∧ ¬p → q",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "9",
+          "refs_display": "9"
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "id": "schema-3",
+      "title": "Схема 3",
+      "topic": "Схемы доказательств",
+      "stage": "7. Схемы доказательств",
+      "difficulty": "Очень сложная",
+      "target": "|- (((p -> q) ^ (r v ~q)) ^ ~(p ^ r)) -> ~p",
+      "target_pretty": "⊢ (p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r) → ¬p",
+      "description": "Близкая к изображению задача: предположить A и p, разобрать r ∨ ¬q, получить противоречие в обеих ветвях и снять p.",
+      "verification": {
+        "solved": true,
+        "valid_count": 22,
+        "total_count": 22
+      },
+      "input_note": "????? sequent ? ???? ?????????, rule ??????? ? ?????????? ??????, refs ????? ? ???? ??????. ?????? refs ???????? ???????.",
+      "steps": [
+        {
+          "step": 1,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- ((p -> q) ^ (r v ~q)) ^ ~(p ^ r)",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p ⊢ (p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r)",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 2,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- (p -> q) ^ (r v ~q)",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p ⊢ (p → q) ∧ (r ∨ ¬q)",
+          "rule": "andE1",
+          "rule_label": "E∧¹",
+          "refs": "1",
+          "refs_display": "1"
+        },
+        {
+          "step": 3,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- p -> q",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p ⊢ p → q",
+          "rule": "andE1",
+          "rule_label": "E∧¹",
+          "refs": "2",
+          "refs_display": "2"
+        },
+        {
+          "step": 4,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- p",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 5,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- q",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p ⊢ q",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "3, 4",
+          "refs_display": "3, 4"
+        },
+        {
+          "step": 6,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- r v ~q",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p ⊢ r ∨ ¬q",
+          "rule": "andE2",
+          "rule_label": "E∧²",
+          "refs": "2",
+          "refs_display": "2"
+        },
+        {
+          "step": 7,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, r |- p",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, r ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 8,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, r |- r",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, r ⊢ r",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 9,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, r |- p ^ r",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, r ⊢ p ∧ r",
+          "rule": "andI",
+          "rule_label": "I∧",
+          "refs": "7, 8",
+          "refs_display": "7, 8"
+        },
+        {
+          "step": 10,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, r |- ((p -> q) ^ (r v ~q)) ^ ~(p ^ r)",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, r ⊢ (p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r)",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 11,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, r |- ~(p ^ r)",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, r ⊢ ¬(p ∧ r)",
+          "rule": "andE2",
+          "rule_label": "E∧²",
+          "refs": "10",
+          "refs_display": "10"
+        },
+        {
+          "step": 12,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, r |- bot",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, r ⊢ ⊥",
+          "rule": "notE",
+          "rule_label": "E¬",
+          "refs": "9, 11",
+          "refs_display": "9, 11"
+        },
+        {
+          "step": 13,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- ((p -> q) ^ (r v ~q)) ^ ~(p ^ r)",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, ¬q ⊢ (p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r)",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 14,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- (p -> q) ^ (r v ~q)",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, ¬q ⊢ (p → q) ∧ (r ∨ ¬q)",
+          "rule": "andE1",
+          "rule_label": "E∧¹",
+          "refs": "13",
+          "refs_display": "13"
+        },
+        {
+          "step": 15,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- p -> q",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, ¬q ⊢ p → q",
+          "rule": "andE1",
+          "rule_label": "E∧¹",
+          "refs": "14",
+          "refs_display": "14"
+        },
+        {
+          "step": 16,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- p",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, ¬q ⊢ p",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 17,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- q",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, ¬q ⊢ q",
+          "rule": "impE",
+          "rule_label": "E→",
+          "refs": "15, 16",
+          "refs_display": "15, 16"
+        },
+        {
+          "step": 18,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- ~q",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, ¬q ⊢ ¬q",
+          "rule": "ax",
+          "rule_label": "ax",
+          "refs": "",
+          "refs_display": "?????"
+        },
+        {
+          "step": 19,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p, ~q |- bot",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p, ¬q ⊢ ⊥",
+          "rule": "notE",
+          "rule_label": "E¬",
+          "refs": "17, 18",
+          "refs_display": "17, 18"
+        },
+        {
+          "step": 20,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r), p |- bot",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r), p ⊢ ⊥",
+          "rule": "orE",
+          "rule_label": "E∨",
+          "refs": "6, 12, 19",
+          "refs_display": "6, 12, 19"
+        },
+        {
+          "step": 21,
+          "sequent": "((p -> q) ^ (r v ~q)) ^ ~(p ^ r) |- ~p",
+          "sequent_pretty": "(p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r) ⊢ ¬p",
+          "rule": "notI",
+          "rule_label": "I¬",
+          "refs": "20",
+          "refs_display": "20"
+        },
+        {
+          "step": 22,
+          "sequent": "|- (((p -> q) ^ (r v ~q)) ^ ~(p ^ r)) -> ~p",
+          "sequent_pretty": "⊢ (p → q) ∧ (r ∨ ¬q) ∧ ¬(p ∧ r) → ¬p",
+          "rule": "impI",
+          "rule_label": "I→",
+          "refs": "21",
+          "refs_display": "21"
+        }
+      ]
+    }
+  ]
+}

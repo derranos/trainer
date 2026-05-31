@@ -3,6 +3,8 @@ export const appState = {
   exerciseCache: new Map(),
   linesByExercise: {},
   reportsByExercise: {},
+  // If loading manifest fails, store the error here for UI feedback
+  manifestError: null,
   focusedInput: null,
   filters: {
     topic: "Все",
